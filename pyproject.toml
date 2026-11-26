@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "safe-warehouse-mcp"
+version = "0.1.0"
+description = "Read-only, enterprise-safe MCP server that lets Claude explore a Postgres warehouse."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Affan Ahmad Basra" }]
+dependencies = [
+    "mcp>=2.3,<3",
+    "sqlglot>=30",
+    "psycopg[binary]>=3.2",
+    "psycopg-pool>=3.2",
+    "pydantic>=2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.6"]
+
+[project.scripts]
+safe-warehouse-mcp = "warehouse_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/warehouse_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
