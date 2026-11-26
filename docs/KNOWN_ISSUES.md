@@ -1,0 +1,74 @@
+# Known issues and starter tasks
+
+Real bugs and gaps, left in on purpose as practice. Each one was reproduced against the demo database.
+Fix them one at a time with Claude Code: write a failing test first, then the fix.
+
+Difficulty: 🟢 small · 🟡 medium · 🔴 larger
+
+---
+
+## Bugs
+
+### 1. 🟢 `describe_table` breaks when the schema is given twice
+```python
+await wh.describe_table("public.orders", schema="public")
+# WarehouseError: Table public.public.orders not found.
+```
+**Where:** `Warehouse._split_table_name`. It only splits on `.` when `schema is None`.
+**Fix idea:** always split a dotted name; if both are given and they disagree, raise a clear error.
+
+### 2. 🟢 Big numbers lose precision
+```python
+await wh.run_query("SELECT 12345678901234567.89::numeric AS big")
+# rows: [[1.2345678901234568e+16]]   (the .89 is gone)
+```
+**Where:** `_to_json_safe` turns every `Decimal` into a `float`. For money, this is a real problem.
+**Fix idea:** keep `float` when it round-trips exactly, otherwise return the string. Add a test with a 20-digit numeric.
+
+### 3. 🟢 Table names are case-sensitive
+```python
+await wh.describe_table("Orders")
+# WarehouseError: Table public.Orders not found.
+```
+**Where:** `_split_table_name` lowercases the schema but not the table. Postgres folds unquoted names to lowercase.
+**Fix idea:** lowercase unless the user passed a quoted name like `'"MixedCase"'`. Check what Postgres does with quoted identifiers first.
+
+---
+
+## Gaps and limitations
+
+### 4. 🟡 Paging without `ORDER BY` is not stable
+`OFFSET` paging on an unordered query can return rows twice or skip them. Each page also re-runs the whole query.
+**Options:** reject `offset > 0` when the query has no `ORDER BY` (easy to detect in the AST), or add keyset paging.
+
+### 5. 🟡 Function deny list will always be incomplete
+New Postgres versions and extensions add functions (`pg_logical_emit_message`, `adminpack`'s `pg_file_write`...). Layers 2 and 3 cover this, but the error Claude sees is worse.
+**Option:** switch to an allow list of safe function families and measure how many normal analytics queries break.
+
+### 6. 🟡 Audit log may contain sensitive values
+`_audit` logs the full SQL. A query like `WHERE email = 'jane@client.com'` puts customer data in logs.
+**Option:** log a normalized form with literals replaced by `?` (sqlglot can do this by transforming `exp.Literal` nodes).
+
+### 7. 🟢 Output JSON is pretty-printed
+Structured results are sent indented, which costs tokens on big pages.
+**Investigate:** how the MCP SDK v2 serializes structured output, and whether returning compact JSON text is better.
+
+### 8. 🟢 Cost check runs two queries
+With `WAREHOUSE_MAX_QUERY_COST` on, `run_query` runs `EXPLAIN` then the query, each in its own transaction.
+**Option:** run both in one `_fetch`-style transaction.
+
+### 9. 🟡 Dockerfile and docker compose `mcp` service are untested
+They were written without a Docker daemon. Run `docker compose --profile mcp run --rm -T mcp` and fix whatever breaks.
+
+---
+
+## Feature ideas (portfolio upgrades)
+
+| # | Feature | Why a hiring manager cares |
+|---|---|---|
+| 10 🟡 | `sample_rows(table, n<=10)` tool | Claude understands data faster from 5 real rows than from column types |
+| 11 🟡 | PII masking: mask columns matching `email`, `phone`, `ssn` in results | Every enterprise asks for this |
+| 12 🟡 | Metric definitions as MCP resources (`revenue = sum(total_amount) where status='completed'`) | Stops Claude inventing its own revenue formula |
+| 13 🔴 | BigQuery backend with dry-run cost (bytes billed) | Shows the design generalizes beyond Postgres |
+| 14 🔴 | Streamable HTTP transport + OAuth + per-user audit | How this would really be deployed for a team |
+| 15 🟡 | Eval set: 20 business questions with expected answers, scored automatically | Proves Claude + this server actually gets answers right |

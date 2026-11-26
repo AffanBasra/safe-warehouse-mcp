@@ -1,0 +1,1135 @@
+{
+  "generated_by": "scripts/build_context_graph.py",
+  "nodes": [
+    {
+      "id": "warehouse_mcp",
+      "kind": "module",
+      "file": "src/warehouse_mcp/__init__.py",
+      "doc": "Safe Warehouse MCP: read-only Postgres access for Claude."
+    },
+    {
+      "id": "warehouse_mcp.__main__",
+      "kind": "module",
+      "file": "src/warehouse_mcp/__main__.py",
+      "doc": null
+    },
+    {
+      "id": "warehouse_mcp.config",
+      "kind": "module",
+      "file": "src/warehouse_mcp/config.py",
+      "doc": "Settings, read from environment variables (or a .env file you export)."
+    },
+    {
+      "id": "warehouse_mcp.config._int",
+      "kind": "function",
+      "file": "src/warehouse_mcp/config.py",
+      "line": 9,
+      "doc": null
+    },
+    {
+      "id": "warehouse_mcp.config.Settings",
+      "kind": "class",
+      "file": "src/warehouse_mcp/config.py",
+      "line": 20,
+      "doc": null
+    },
+    {
+      "id": "warehouse_mcp.config.Settings.from_env",
+      "kind": "method",
+      "file": "src/warehouse_mcp/config.py",
+      "line": 31,
+      "doc": null
+    },
+    {
+      "id": "warehouse_mcp.db",
+      "kind": "module",
+      "file": "src/warehouse_mcp/db.py",
+      "doc": "Database access. Every query runs inside a READ ONLY transaction with a"
+    },
+    {
+      "id": "warehouse_mcp.db.WarehouseError",
+      "kind": "class",
+      "file": "src/warehouse_mcp/db.py",
+      "line": 33,
+      "doc": "A database-side failure with a message that is safe to show Claude."
+    },
+    {
+      "id": "warehouse_mcp.db.QueryPage",
+      "kind": "class",
+      "file": "src/warehouse_mcp/db.py",
+      "line": 38,
+      "doc": null
+    },
+    {
+      "id": "warehouse_mcp.db.QueryPage.to_dict",
+      "kind": "method",
+      "file": "src/warehouse_mcp/db.py",
+      "line": 48,
+      "doc": null
+    },
+    {
+      "id": "warehouse_mcp.db._to_json_safe",
+      "kind": "function",
+      "file": "src/warehouse_mcp/db.py",
+      "line": 52,
+      "doc": "Convert a DB value to something JSON can hold. Returns (value, was_truncated)."
+    },
+    {
+      "id": "warehouse_mcp.db.Warehouse",
+      "kind": "class",
+      "file": "src/warehouse_mcp/db.py",
+      "line": 79,
+      "doc": null
+    },
+    {
+      "id": "warehouse_mcp.db.Warehouse.__init__",
+      "kind": "method",
+      "file": "src/warehouse_mcp/db.py",
+      "line": 80,
+      "doc": null
+    },
+    {
+      "id": "warehouse_mcp.db.Warehouse._configure",
+      "kind": "method",
+      "file": "src/warehouse_mcp/db.py",
+      "line": 92,
+      "doc": null
+    },
+    {
+      "id": "warehouse_mcp.db.Warehouse.open",
+      "kind": "method",
+      "file": "src/warehouse_mcp/db.py",
+      "line": 98,
+      "doc": null
+    },
+    {
+      "id": "warehouse_mcp.db.Warehouse.close",
+      "kind": "method",
+      "file": "src/warehouse_mcp/db.py",
+      "line": 101,
+      "doc": null
+    },
+    {
+      "id": "warehouse_mcp.db.Warehouse._fetch",
+      "kind": "method",
+      "file": "src/warehouse_mcp/db.py",
+      "line": 106,
+      "doc": "Run one statement in a locked-down read-only transaction."
+    },
+    {
+      "id": "warehouse_mcp.db.Warehouse._split_table_name",
+      "kind": "method",
+      "file": "src/warehouse_mcp/db.py",
+      "line": 137,
+      "doc": null
+    },
+    {
+      "id": "warehouse_mcp.db.Warehouse._default_schema",
+      "kind": "method",
+      "file": "src/warehouse_mcp/db.py",
+      "line": 148,
+      "doc": null
+    },
+    {
+      "id": "warehouse_mcp.db.Warehouse.list_tables",
+      "kind": "method",
+      "file": "src/warehouse_mcp/db.py",
+      "line": 153,
+      "doc": null
+    },
+    {
+      "id": "warehouse_mcp.db.Warehouse.describe_table",
+      "kind": "method",
+      "file": "src/warehouse_mcp/db.py",
+      "line": 186,
+      "doc": null
+    },
+    {
+      "id": "warehouse_mcp.db.Warehouse.explain",
+      "kind": "method",
+      "file": "src/warehouse_mcp/db.py",
+      "line": 247,
+      "doc": null
+    },
+    {
+      "id": "warehouse_mcp.db.Warehouse.explain.walk",
+      "kind": "function",
+      "file": "src/warehouse_mcp/db.py",
+      "line": 252,
+      "doc": null
+    },
+    {
+      "id": "warehouse_mcp.db.Warehouse.run_query",
+      "kind": "method",
+      "file": "src/warehouse_mcp/db.py",
+      "line": 270,
+      "doc": null
+    },
+    {
+      "id": "warehouse_mcp.db.Warehouse._validate",
+      "kind": "method",
+      "file": "src/warehouse_mcp/db.py",
+      "line": 327,
+      "doc": null
+    },
+    {
+      "id": "warehouse_mcp.db.Warehouse._audit",
+      "kind": "method",
+      "file": "src/warehouse_mcp/db.py",
+      "line": 335,
+      "doc": null
+    },
+    {
+      "id": "warehouse_mcp.server",
+      "kind": "module",
+      "file": "src/warehouse_mcp/server.py",
+      "doc": "MCP server: exposes a Postgres warehouse to Claude as four read-only tools."
+    },
+    {
+      "id": "warehouse_mcp.server.build_server",
+      "kind": "function",
+      "file": "src/warehouse_mcp/server.py",
+      "line": 34,
+      "doc": null
+    },
+    {
+      "id": "warehouse_mcp.server.build_server.lifespan",
+      "kind": "function",
+      "file": "src/warehouse_mcp/server.py",
+      "line": 38,
+      "doc": null
+    },
+    {
+      "id": "warehouse_mcp.server.build_server.guarded",
+      "kind": "function",
+      "file": "src/warehouse_mcp/server.py",
+      "line": 53,
+      "doc": null
+    },
+    {
+      "id": "warehouse_mcp.server.build_server.list_tables",
+      "kind": "tool",
+      "file": "src/warehouse_mcp/server.py",
+      "line": 61,
+      "doc": "List the tables and views you can query, with estimated row counts and descriptions."
+    },
+    {
+      "id": "warehouse_mcp.server.build_server.describe_table",
+      "kind": "tool",
+      "file": "src/warehouse_mcp/server.py",
+      "line": 74,
+      "doc": "Get one table's columns (name, type, nullable, description), primary key, foreign keys and indexes."
+    },
+    {
+      "id": "warehouse_mcp.server.build_server.explain_query",
+      "kind": "tool",
+      "file": "src/warehouse_mcp/server.py",
+      "line": 87,
+      "doc": "Show the planner's estimated cost, row count and plan for a SELECT without running it."
+    },
+    {
+      "id": "warehouse_mcp.server.build_server.run_query",
+      "kind": "tool",
+      "file": "src/warehouse_mcp/server.py",
+      "line": 97,
+      "doc": "Run one read-only SELECT and return a page of rows as {columns, rows, has_more, next_offset}."
+    },
+    {
+      "id": "warehouse_mcp.server.main",
+      "kind": "function",
+      "file": "src/warehouse_mcp/server.py",
+      "line": 118,
+      "doc": null
+    },
+    {
+      "id": "warehouse_mcp.sql_guard",
+      "kind": "module",
+      "file": "src/warehouse_mcp/sql_guard.py",
+      "doc": "Static SQL validation: the first of three safety layers."
+    },
+    {
+      "id": "warehouse_mcp.sql_guard.QueryRejected",
+      "kind": "class",
+      "file": "src/warehouse_mcp/sql_guard.py",
+      "line": 107,
+      "doc": "Raised when a query fails validation. The message is safe to show Claude."
+    },
+    {
+      "id": "warehouse_mcp.sql_guard.ValidatedQuery",
+      "kind": "class",
+      "file": "src/warehouse_mcp/sql_guard.py",
+      "line": 112,
+      "doc": "A query that passed validation, re-rendered from the AST."
+    },
+    {
+      "id": "warehouse_mcp.sql_guard._function_name",
+      "kind": "function",
+      "file": "src/warehouse_mcp/sql_guard.py",
+      "line": 119,
+      "doc": null
+    },
+    {
+      "id": "warehouse_mcp.sql_guard.validate_select",
+      "kind": "function",
+      "file": "src/warehouse_mcp/sql_guard.py",
+      "line": 125,
+      "doc": "Validate that `sql` is exactly one read-only SELECT."
+    },
+    {
+      "id": "tests.test_integration.test_lists_all_four_tools_as_read_only",
+      "kind": "test",
+      "file": "tests/test_integration.py",
+      "line": 28,
+      "doc": null
+    },
+    {
+      "id": "tests.test_integration.test_list_tables_hides_ungranted_schema",
+      "kind": "test",
+      "file": "tests/test_integration.py",
+      "line": 35,
+      "doc": null
+    },
+    {
+      "id": "tests.test_integration.test_describe_table_returns_columns_and_foreign_keys",
+      "kind": "test",
+      "file": "tests/test_integration.py",
+      "line": 46,
+      "doc": null
+    },
+    {
+      "id": "tests.test_integration.test_describe_unknown_table_gives_actionable_error",
+      "kind": "test",
+      "file": "tests/test_integration.py",
+      "line": 56,
+      "doc": null
+    },
+    {
+      "id": "tests.test_integration.test_run_query_pages_results",
+      "kind": "test",
+      "file": "tests/test_integration.py",
+      "line": 62,
+      "doc": null
+    },
+    {
+      "id": "tests.test_integration.test_row_cap_applies_even_without_limit",
+      "kind": "test",
+      "file": "tests/test_integration.py",
+      "line": 74,
+      "doc": null
+    },
+    {
+      "id": "tests.test_integration.test_limit_above_max_is_rejected",
+      "kind": "test",
+      "file": "tests/test_integration.py",
+      "line": 81,
+      "doc": null
+    },
+    {
+      "id": "tests.test_integration.test_values_are_json_safe_and_long_text_is_truncated",
+      "kind": "test",
+      "file": "tests/test_integration.py",
+      "line": 87,
+      "doc": null
+    },
+    {
+      "id": "tests.test_integration.test_writes_are_rejected_with_reason",
+      "kind": "test",
+      "file": "tests/test_integration.py",
+      "line": 98,
+      "doc": null
+    },
+    {
+      "id": "tests.test_integration.test_timeout_is_enforced",
+      "kind": "test",
+      "file": "tests/test_integration.py",
+      "line": 104,
+      "doc": null
+    },
+    {
+      "id": "tests.test_integration.test_cost_guard_blocks_expensive_query",
+      "kind": "test",
+      "file": "tests/test_integration.py",
+      "line": 112,
+      "doc": null
+    },
+    {
+      "id": "tests.test_integration.test_explain_returns_plan",
+      "kind": "test",
+      "file": "tests/test_integration.py",
+      "line": 121,
+      "doc": null
+    },
+    {
+      "id": "tests.test_integration.test_finds_the_planted_incident",
+      "kind": "test",
+      "file": "tests/test_integration.py",
+      "line": 128,
+      "doc": "The kind of root-cause query Claude should end up writing."
+    },
+    {
+      "id": "tests.test_integration.test_read_only_transaction_blocks_writes_that_skip_the_guard",
+      "kind": "test",
+      "file": "tests/test_integration.py",
+      "line": 147,
+      "doc": null
+    },
+    {
+      "id": "tests.test_integration.test_role_cannot_read_ungranted_schema_even_if_allowlisted",
+      "kind": "test",
+      "file": "tests/test_integration.py",
+      "line": 159,
+      "doc": null
+    },
+    {
+      "id": "tests.test_sql_guard.test_allows_read_only_selects",
+      "kind": "test",
+      "file": "tests/test_sql_guard.py",
+      "line": 25,
+      "doc": null
+    },
+    {
+      "id": "tests.test_sql_guard.test_rejects_unsafe_sql",
+      "kind": "test",
+      "file": "tests/test_sql_guard.py",
+      "line": 60,
+      "doc": null
+    },
+    {
+      "id": "tests.test_sql_guard.test_normalizes_and_strips_comments_and_semicolons",
+      "kind": "test",
+      "file": "tests/test_sql_guard.py",
+      "line": 65,
+      "doc": null
+    },
+    {
+      "id": "tests.test_sql_guard.test_reports_tables_but_not_cte_names",
+      "kind": "test",
+      "file": "tests/test_sql_guard.py",
+      "line": 70,
+      "doc": null
+    },
+    {
+      "id": "tests.test_sql_guard.test_no_schema_allowlist_means_no_schema_check",
+      "kind": "test",
+      "file": "tests/test_sql_guard.py",
+      "line": 77,
+      "doc": null
+    },
+    {
+      "id": "tests.test_sql_guard.test_function_names_are_case_insensitive",
+      "kind": "test",
+      "file": "tests/test_sql_guard.py",
+      "line": 81,
+      "doc": null
+    },
+    {
+      "id": "table.customers",
+      "kind": "table",
+      "file": "db/init/01_schema.sql",
+      "columns": [
+        "customer_id",
+        "email",
+        "country",
+        "region",
+        "segment",
+        "signup_date"
+      ],
+      "doc": "One row per customer account.",
+      "exposed_to_claude": true
+    },
+    {
+      "id": "table.products",
+      "kind": "table",
+      "file": "db/init/01_schema.sql",
+      "columns": [
+        "product_id",
+        "name",
+        "category",
+        "unit_price"
+      ],
+      "doc": "Product catalog with current list price.",
+      "exposed_to_claude": true
+    },
+    {
+      "id": "table.orders",
+      "kind": "table",
+      "file": "db/init/01_schema.sql",
+      "columns": [
+        "order_id",
+        "customer_id",
+        "order_ts",
+        "channel",
+        "app_version",
+        "status",
+        "total_amount"
+      ],
+      "doc": "One row per checkout attempt. Revenue = sum(total_amount) where status = completed.",
+      "exposed_to_claude": true
+    },
+    {
+      "id": "table.order_items",
+      "kind": "table",
+      "file": "db/init/01_schema.sql",
+      "columns": [
+        "order_item_id",
+        "order_id",
+        "product_id",
+        "quantity",
+        "unit_price"
+      ],
+      "doc": "Line items for each order.",
+      "exposed_to_claude": true
+    },
+    {
+      "id": "table.payments",
+      "kind": "table",
+      "file": "db/init/01_schema.sql",
+      "columns": [
+        "payment_id",
+        "order_id",
+        "provider",
+        "method",
+        "status",
+        "failure_code",
+        "created_at"
+      ],
+      "doc": "Payment attempts against orders, one per order in this demo.",
+      "exposed_to_claude": true
+    },
+    {
+      "id": "table.hr.salaries",
+      "kind": "table",
+      "file": "db/init/01_schema.sql",
+      "columns": [
+        "employee_id",
+        "name",
+        "salary_usd"
+      ],
+      "doc": null,
+      "exposed_to_claude": false
+    },
+    {
+      "id": "db.claude_readonly",
+      "kind": "db_role",
+      "file": "db/init/03_readonly_role.sql",
+      "doc": "Login used by the server. SELECT on public only."
+    },
+    {
+      "id": "safety.layer1_sql_guard",
+      "kind": "safety_layer",
+      "doc": "Parse SQL to an AST and reject anything but one read-only SELECT."
+    },
+    {
+      "id": "safety.layer2_read_only_txn",
+      "kind": "safety_layer",
+      "doc": "BEGIN READ ONLY + statement_timeout + pinned search_path on every call."
+    },
+    {
+      "id": "safety.layer3_db_role",
+      "kind": "safety_layer",
+      "doc": "Database login that can only SELECT on allowed schemas. The real boundary."
+    }
+  ],
+  "edges": [
+    {
+      "source": "warehouse_mcp.__main__",
+      "target": "warehouse_mcp.server",
+      "kind": "imports"
+    },
+    {
+      "source": "warehouse_mcp.config",
+      "target": "warehouse_mcp.config._int",
+      "kind": "defines"
+    },
+    {
+      "source": "warehouse_mcp.config",
+      "target": "warehouse_mcp.config.Settings",
+      "kind": "defines"
+    },
+    {
+      "source": "warehouse_mcp.config.Settings",
+      "target": "warehouse_mcp.config.Settings.from_env",
+      "kind": "defines"
+    },
+    {
+      "source": "warehouse_mcp.db",
+      "target": "warehouse_mcp.config",
+      "kind": "imports"
+    },
+    {
+      "source": "warehouse_mcp.db",
+      "target": "warehouse_mcp.sql_guard",
+      "kind": "imports"
+    },
+    {
+      "source": "warehouse_mcp.db",
+      "target": "warehouse_mcp.db.WarehouseError",
+      "kind": "defines"
+    },
+    {
+      "source": "warehouse_mcp.db",
+      "target": "warehouse_mcp.db.QueryPage",
+      "kind": "defines"
+    },
+    {
+      "source": "warehouse_mcp.db.QueryPage",
+      "target": "warehouse_mcp.db.QueryPage.to_dict",
+      "kind": "defines"
+    },
+    {
+      "source": "warehouse_mcp.db",
+      "target": "warehouse_mcp.db._to_json_safe",
+      "kind": "defines"
+    },
+    {
+      "source": "warehouse_mcp.db",
+      "target": "warehouse_mcp.db.Warehouse",
+      "kind": "defines"
+    },
+    {
+      "source": "warehouse_mcp.db.Warehouse",
+      "target": "warehouse_mcp.db.Warehouse.__init__",
+      "kind": "defines"
+    },
+    {
+      "source": "warehouse_mcp.db.Warehouse",
+      "target": "warehouse_mcp.db.Warehouse._configure",
+      "kind": "defines"
+    },
+    {
+      "source": "warehouse_mcp.db.Warehouse",
+      "target": "warehouse_mcp.db.Warehouse.open",
+      "kind": "defines"
+    },
+    {
+      "source": "warehouse_mcp.db.Warehouse",
+      "target": "warehouse_mcp.db.Warehouse.close",
+      "kind": "defines"
+    },
+    {
+      "source": "warehouse_mcp.db.Warehouse",
+      "target": "warehouse_mcp.db.Warehouse._fetch",
+      "kind": "defines"
+    },
+    {
+      "source": "warehouse_mcp.db.Warehouse",
+      "target": "warehouse_mcp.db.Warehouse._split_table_name",
+      "kind": "defines"
+    },
+    {
+      "source": "warehouse_mcp.db.Warehouse",
+      "target": "warehouse_mcp.db.Warehouse._default_schema",
+      "kind": "defines"
+    },
+    {
+      "source": "warehouse_mcp.db.Warehouse",
+      "target": "warehouse_mcp.db.Warehouse.list_tables",
+      "kind": "defines"
+    },
+    {
+      "source": "warehouse_mcp.db.Warehouse",
+      "target": "warehouse_mcp.db.Warehouse.describe_table",
+      "kind": "defines"
+    },
+    {
+      "source": "warehouse_mcp.db.Warehouse",
+      "target": "warehouse_mcp.db.Warehouse.explain",
+      "kind": "defines"
+    },
+    {
+      "source": "warehouse_mcp.db.Warehouse.explain",
+      "target": "warehouse_mcp.db.Warehouse.explain.walk",
+      "kind": "defines"
+    },
+    {
+      "source": "warehouse_mcp.db.Warehouse",
+      "target": "warehouse_mcp.db.Warehouse.run_query",
+      "kind": "defines"
+    },
+    {
+      "source": "warehouse_mcp.db.Warehouse",
+      "target": "warehouse_mcp.db.Warehouse._validate",
+      "kind": "defines"
+    },
+    {
+      "source": "warehouse_mcp.db.Warehouse",
+      "target": "warehouse_mcp.db.Warehouse._audit",
+      "kind": "defines"
+    },
+    {
+      "source": "warehouse_mcp.server",
+      "target": "warehouse_mcp.config",
+      "kind": "imports"
+    },
+    {
+      "source": "warehouse_mcp.server",
+      "target": "warehouse_mcp.db",
+      "kind": "imports"
+    },
+    {
+      "source": "warehouse_mcp.server",
+      "target": "warehouse_mcp.sql_guard",
+      "kind": "imports"
+    },
+    {
+      "source": "warehouse_mcp.server",
+      "target": "warehouse_mcp.server.build_server",
+      "kind": "defines"
+    },
+    {
+      "source": "warehouse_mcp.server.build_server",
+      "target": "warehouse_mcp.server.build_server.lifespan",
+      "kind": "defines"
+    },
+    {
+      "source": "warehouse_mcp.server.build_server",
+      "target": "warehouse_mcp.server.build_server.guarded",
+      "kind": "defines"
+    },
+    {
+      "source": "warehouse_mcp.server.build_server",
+      "target": "warehouse_mcp.server.build_server.list_tables",
+      "kind": "exposes"
+    },
+    {
+      "source": "warehouse_mcp.server.build_server",
+      "target": "warehouse_mcp.server.build_server.describe_table",
+      "kind": "exposes"
+    },
+    {
+      "source": "warehouse_mcp.server.build_server",
+      "target": "warehouse_mcp.server.build_server.explain_query",
+      "kind": "exposes"
+    },
+    {
+      "source": "warehouse_mcp.server.build_server",
+      "target": "warehouse_mcp.server.build_server.run_query",
+      "kind": "exposes"
+    },
+    {
+      "source": "warehouse_mcp.server",
+      "target": "warehouse_mcp.server.main",
+      "kind": "defines"
+    },
+    {
+      "source": "warehouse_mcp.sql_guard",
+      "target": "warehouse_mcp.sql_guard.QueryRejected",
+      "kind": "defines"
+    },
+    {
+      "source": "warehouse_mcp.sql_guard",
+      "target": "warehouse_mcp.sql_guard.ValidatedQuery",
+      "kind": "defines"
+    },
+    {
+      "source": "warehouse_mcp.sql_guard",
+      "target": "warehouse_mcp.sql_guard._function_name",
+      "kind": "defines"
+    },
+    {
+      "source": "warehouse_mcp.sql_guard",
+      "target": "warehouse_mcp.sql_guard.validate_select",
+      "kind": "defines"
+    },
+    {
+      "source": "warehouse_mcp.config.Settings.from_env",
+      "target": "warehouse_mcp.config._int",
+      "kind": "calls"
+    },
+    {
+      "source": "warehouse_mcp.db.Warehouse._split_table_name",
+      "target": "warehouse_mcp.db.Warehouse._default_schema",
+      "kind": "calls"
+    },
+    {
+      "source": "warehouse_mcp.db.Warehouse.list_tables",
+      "target": "warehouse_mcp.db.Warehouse._fetch",
+      "kind": "calls"
+    },
+    {
+      "source": "warehouse_mcp.db.Warehouse.describe_table",
+      "target": "warehouse_mcp.db.Warehouse._split_table_name",
+      "kind": "calls"
+    },
+    {
+      "source": "warehouse_mcp.db.Warehouse.describe_table",
+      "target": "warehouse_mcp.db.Warehouse._fetch",
+      "kind": "calls"
+    },
+    {
+      "source": "warehouse_mcp.db.Warehouse.explain",
+      "target": "warehouse_mcp.db.Warehouse._fetch",
+      "kind": "calls"
+    },
+    {
+      "source": "warehouse_mcp.db.Warehouse.explain",
+      "target": "warehouse_mcp.db.Warehouse.explain.walk",
+      "kind": "calls"
+    },
+    {
+      "source": "warehouse_mcp.db.Warehouse.explain",
+      "target": "warehouse_mcp.db.Warehouse._validate",
+      "kind": "calls"
+    },
+    {
+      "source": "warehouse_mcp.db.Warehouse.run_query",
+      "target": "warehouse_mcp.db.Warehouse._validate",
+      "kind": "calls"
+    },
+    {
+      "source": "warehouse_mcp.db.Warehouse.run_query",
+      "target": "warehouse_mcp.db.Warehouse._audit",
+      "kind": "calls"
+    },
+    {
+      "source": "warehouse_mcp.db.Warehouse.run_query",
+      "target": "warehouse_mcp.db._to_json_safe",
+      "kind": "calls"
+    },
+    {
+      "source": "warehouse_mcp.db.Warehouse.run_query",
+      "target": "warehouse_mcp.db.Warehouse._fetch",
+      "kind": "calls"
+    },
+    {
+      "source": "warehouse_mcp.db.Warehouse.run_query",
+      "target": "warehouse_mcp.db.Warehouse.explain",
+      "kind": "calls"
+    },
+    {
+      "source": "warehouse_mcp.db.Warehouse._validate",
+      "target": "warehouse_mcp.db.Warehouse._audit",
+      "kind": "calls"
+    },
+    {
+      "source": "warehouse_mcp.db.Warehouse._validate",
+      "target": "warehouse_mcp.sql_guard.validate_select",
+      "kind": "calls"
+    },
+    {
+      "source": "warehouse_mcp.server.build_server.lifespan",
+      "target": "warehouse_mcp.db.Warehouse.close",
+      "kind": "calls"
+    },
+    {
+      "source": "warehouse_mcp.server.build_server.lifespan",
+      "target": "warehouse_mcp.db.Warehouse.open",
+      "kind": "calls"
+    },
+    {
+      "source": "warehouse_mcp.server.build_server.list_tables",
+      "target": "warehouse_mcp.db.Warehouse.list_tables",
+      "kind": "calls"
+    },
+    {
+      "source": "warehouse_mcp.server.build_server.list_tables",
+      "target": "warehouse_mcp.server.build_server.guarded",
+      "kind": "calls"
+    },
+    {
+      "source": "warehouse_mcp.server.build_server.describe_table",
+      "target": "warehouse_mcp.db.Warehouse.describe_table",
+      "kind": "calls"
+    },
+    {
+      "source": "warehouse_mcp.server.build_server.describe_table",
+      "target": "warehouse_mcp.server.build_server.guarded",
+      "kind": "calls"
+    },
+    {
+      "source": "warehouse_mcp.server.build_server.explain_query",
+      "target": "warehouse_mcp.db.Warehouse.explain",
+      "kind": "calls"
+    },
+    {
+      "source": "warehouse_mcp.server.build_server.explain_query",
+      "target": "warehouse_mcp.server.build_server.guarded",
+      "kind": "calls"
+    },
+    {
+      "source": "warehouse_mcp.server.build_server.run_query",
+      "target": "warehouse_mcp.db.QueryPage.to_dict",
+      "kind": "calls"
+    },
+    {
+      "source": "warehouse_mcp.server.build_server.run_query",
+      "target": "warehouse_mcp.server.build_server.guarded",
+      "kind": "calls"
+    },
+    {
+      "source": "warehouse_mcp.server.build_server.run_query",
+      "target": "warehouse_mcp.db.Warehouse.run_query",
+      "kind": "calls"
+    },
+    {
+      "source": "warehouse_mcp.server.main",
+      "target": "warehouse_mcp.config.Settings.from_env",
+      "kind": "calls"
+    },
+    {
+      "source": "warehouse_mcp.server.main",
+      "target": "warehouse_mcp.server.build_server",
+      "kind": "calls"
+    },
+    {
+      "source": "warehouse_mcp.sql_guard.validate_select",
+      "target": "warehouse_mcp.sql_guard._function_name",
+      "kind": "calls"
+    },
+    {
+      "source": "tests.test_integration.test_lists_all_four_tools_as_read_only",
+      "target": "warehouse_mcp.server.build_server",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_list_tables_hides_ungranted_schema",
+      "target": "warehouse_mcp.server.build_server.list_tables",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_list_tables_hides_ungranted_schema",
+      "target": "warehouse_mcp.server.build_server",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_describe_table_returns_columns_and_foreign_keys",
+      "target": "warehouse_mcp.server.build_server.describe_table",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_describe_table_returns_columns_and_foreign_keys",
+      "target": "warehouse_mcp.server.build_server",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_describe_unknown_table_gives_actionable_error",
+      "target": "warehouse_mcp.server.build_server.describe_table",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_describe_unknown_table_gives_actionable_error",
+      "target": "warehouse_mcp.server.build_server",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_run_query_pages_results",
+      "target": "warehouse_mcp.server.build_server.run_query",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_run_query_pages_results",
+      "target": "warehouse_mcp.server.build_server",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_row_cap_applies_even_without_limit",
+      "target": "warehouse_mcp.server.build_server.run_query",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_row_cap_applies_even_without_limit",
+      "target": "warehouse_mcp.server.build_server",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_limit_above_max_is_rejected",
+      "target": "warehouse_mcp.server.build_server.run_query",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_limit_above_max_is_rejected",
+      "target": "warehouse_mcp.server.build_server",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_values_are_json_safe_and_long_text_is_truncated",
+      "target": "warehouse_mcp.server.build_server.run_query",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_values_are_json_safe_and_long_text_is_truncated",
+      "target": "warehouse_mcp.server.build_server",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_writes_are_rejected_with_reason",
+      "target": "warehouse_mcp.server.build_server.run_query",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_writes_are_rejected_with_reason",
+      "target": "warehouse_mcp.server.build_server",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_timeout_is_enforced",
+      "target": "warehouse_mcp.server.build_server.run_query",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_timeout_is_enforced",
+      "target": "warehouse_mcp.server.build_server",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_cost_guard_blocks_expensive_query",
+      "target": "warehouse_mcp.server.build_server.run_query",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_cost_guard_blocks_expensive_query",
+      "target": "warehouse_mcp.server.build_server",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_explain_returns_plan",
+      "target": "warehouse_mcp.server.build_server.explain_query",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_explain_returns_plan",
+      "target": "warehouse_mcp.server.build_server",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_finds_the_planted_incident",
+      "target": "warehouse_mcp.server.build_server.run_query",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_finds_the_planted_incident",
+      "target": "warehouse_mcp.server.build_server",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_read_only_transaction_blocks_writes_that_skip_the_guard",
+      "target": "warehouse_mcp.db.Warehouse.close",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_read_only_transaction_blocks_writes_that_skip_the_guard",
+      "target": "warehouse_mcp.db.Warehouse._fetch",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_read_only_transaction_blocks_writes_that_skip_the_guard",
+      "target": "warehouse_mcp.db.Warehouse.open",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_role_cannot_read_ungranted_schema_even_if_allowlisted",
+      "target": "warehouse_mcp.db.Warehouse.close",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_role_cannot_read_ungranted_schema_even_if_allowlisted",
+      "target": "warehouse_mcp.db.Warehouse.open",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_role_cannot_read_ungranted_schema_even_if_allowlisted",
+      "target": "warehouse_mcp.db.Warehouse.run_query",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_sql_guard.test_allows_read_only_selects",
+      "target": "warehouse_mcp.sql_guard.validate_select",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_sql_guard.test_rejects_unsafe_sql",
+      "target": "warehouse_mcp.sql_guard.validate_select",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_sql_guard.test_normalizes_and_strips_comments_and_semicolons",
+      "target": "warehouse_mcp.sql_guard.validate_select",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_sql_guard.test_reports_tables_but_not_cte_names",
+      "target": "warehouse_mcp.sql_guard.validate_select",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_sql_guard.test_no_schema_allowlist_means_no_schema_check",
+      "target": "warehouse_mcp.sql_guard.validate_select",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_sql_guard.test_function_names_are_case_insensitive",
+      "target": "warehouse_mcp.sql_guard.validate_select",
+      "kind": "tests"
+    },
+    {
+      "source": "table.orders",
+      "target": "table.customers",
+      "kind": "foreign_key"
+    },
+    {
+      "source": "table.order_items",
+      "target": "table.orders",
+      "kind": "foreign_key"
+    },
+    {
+      "source": "table.order_items",
+      "target": "table.products",
+      "kind": "foreign_key"
+    },
+    {
+      "source": "table.payments",
+      "target": "table.orders",
+      "kind": "foreign_key"
+    },
+    {
+      "source": "db.claude_readonly",
+      "target": "table.customers",
+      "kind": "can_read"
+    },
+    {
+      "source": "db.claude_readonly",
+      "target": "table.products",
+      "kind": "can_read"
+    },
+    {
+      "source": "db.claude_readonly",
+      "target": "table.orders",
+      "kind": "can_read"
+    },
+    {
+      "source": "db.claude_readonly",
+      "target": "table.order_items",
+      "kind": "can_read"
+    },
+    {
+      "source": "db.claude_readonly",
+      "target": "table.payments",
+      "kind": "can_read"
+    },
+    {
+      "source": "db.claude_readonly",
+      "target": "table.hr.salaries",
+      "kind": "cannot_read"
+    },
+    {
+      "source": "safety.layer1_sql_guard",
+      "target": "warehouse_mcp.sql_guard.validate_select",
+      "kind": "enforced_by"
+    },
+    {
+      "source": "safety.layer2_read_only_txn",
+      "target": "warehouse_mcp.db.Warehouse._fetch",
+      "kind": "enforced_by"
+    },
+    {
+      "source": "safety.layer2_read_only_txn",
+      "target": "warehouse_mcp.db.Warehouse._configure",
+      "kind": "enforced_by"
+    },
+    {
+      "source": "safety.layer3_db_role",
+      "target": "db.claude_readonly",
+      "kind": "enforced_by"
+    }
+  ]
+}

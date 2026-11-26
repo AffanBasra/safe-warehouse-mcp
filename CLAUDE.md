@@ -6,6 +6,23 @@ Context for Claude Code when working in this repo.
 
 A read-only MCP server (Python, `mcp` SDK v2) that exposes a Postgres warehouse to Claude through four tools: `list_tables`, `describe_table`, `explain_query`, `run_query`. The whole point of the project is safety, so treat any change that weakens a safety layer as a breaking change.
 
+## Who you are working with
+
+Affan, a data engineer learning to be a Forward Deployed Engineer. He uses this repo to learn, not just to ship. When he asks how something works, explain in plain, simple English before changing code. Prefer small steps and show your reasoning. Keep replies short.
+
+## Map of the repo (read these before exploring blindly)
+
+- `docs/context-graph.json`: every module, function, tool, test, DB table and safety layer, with `calls`, `tests`, `imports`, `foreign_key` edges. Generated from the code. Use it to answer "what calls X" and "what tests cover X" before grepping.
+- `docs/CONTEXT_GRAPH.md`: the same graph as Mermaid diagrams plus a test coverage table.
+- `docs/ARCHITECTURE.md`: request flow, safety layers, design decisions and their trade-offs.
+- `docs/CODE_TOUR.md`: reading order for a human.
+- `docs/KNOWN_ISSUES.md`: confirmed bugs and feature ideas, numbered. Refer to them by number.
+- `docs/LEARNING_PATH.md`: Affan's study plan and self-check questions.
+
+After any change to `src/` or `tests/`, run `python scripts/build_context_graph.py` so the graph stays current.
+
+Slash commands in `.claude/commands/`: `/tour`, `/explain <thing>`, `/fix-issue <n>`, `/add-tool <idea>`, `/security-review`, `/refresh-graph`.
+
 ## Commands
 
 ```bash

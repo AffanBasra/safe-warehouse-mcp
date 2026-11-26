@@ -172,6 +172,15 @@ db/init/         demo schema, seed data with planted incident, read-only role
 tests/           guard unit tests + end-to-end tests through a real MCP client
 ```
 
+## Docs
+
+| Doc | For |
+|---|---|
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Request flow, safety layers, design trade-offs |
+| [docs/CONTEXT_GRAPH.md](docs/CONTEXT_GRAPH.md) | Auto-generated map of every function, tool, test and table (`python scripts/build_context_graph.py`) |
+| [docs/CODE_TOUR.md](docs/CODE_TOUR.md) | Reading order for the codebase |
+| [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md) | Confirmed bugs and feature ideas |
+
 ## Roadmap
 
 - BigQuery and Snowflake adapters (dry-run bytes billed instead of planner cost)

@@ -33,6 +33,11 @@ jobs:
       - name: Lint
         run: ruff check .
 
+      - name: Context graph is up to date
+        run: |
+          python scripts/build_context_graph.py
+          git diff --exit-code docs/ || (echo "Run: python scripts/build_context_graph.py" && exit 1)
+
       - name: Load demo warehouse
         env:
           PGPASSWORD: postgres
