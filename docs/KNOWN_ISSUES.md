@@ -65,7 +65,9 @@ New Postgres versions and extensions add functions (`pg_logical_emit_message`, `
 `_audit` logs the full SQL. A query like `WHERE email = 'jane@client.com'` puts customer data in logs.
 **Option:** log a normalized form with literals replaced by `?` (sqlglot can do this by transforming `exp.Literal` nodes).
 
-### 7. 🟢 Output JSON is pretty-printed
+### 7. ✅ FIXED: Output JSON is pretty-printed
+**Fixed:** for a `dict` return, the SDK adds a text copy made with `indent=2`, and that text is what most clients show the model. Tools now return a `CallToolResult` with compact JSON text plus the same `structured_content` (`server._result`). A 20-row `orders` page went from 3005 to 1751 characters (41% smaller). Test: `test_tool_results_are_compact_json`.
+
 Structured results are sent indented, which costs tokens on big pages.
 **Investigate:** how the MCP SDK v2 serializes structured output, and whether returning compact JSON text is better.
 

@@ -1,6 +1,7 @@
 """MCP server: exposes a Postgres warehouse to Claude as four read-only tools."""
 
 import asyncio
+import json
 import logging
 import sys
 from collections.abc import AsyncIterator
@@ -10,7 +11,7 @@ from typing import Annotated, Any
 import anyio
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
-from mcp.types import ToolAnnotations
+from mcp.types import CallToolResult, TextContent, ToolAnnotations
 from pydantic import Field
 
 from .config import Settings
@@ -40,6 +41,16 @@ When a tool returns an error:
 """
 
 READ_ONLY = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False)
+
+
+def _result(data: dict[str, Any]) -> CallToolResult:
+    """Compact JSON text plus the same data as structured content.
+
+    Returning a plain dict makes the SDK add a text copy with indent=2, and that
+    text is what most clients show the model, so the whitespace costs tokens.
+    """
+    text = json.dumps(data, separators=(",", ":"), ensure_ascii=False, default=str)
+    return CallToolResult(content=[TextContent(type="text", text=text)], structured_content=data)
 
 
 def build_server(settings: Settings) -> MCPServer:
@@ -73,13 +84,13 @@ def build_server(settings: Settings) -> MCPServer:
         schema: Annotated[
             str | None, Field(description="Only list this schema. Omit to list all exposed schemas.")
         ] = None,
-    ) -> dict[str, Any]:
+    ) -> CallToolResult:
         """List the tables and views you can query, with estimated row counts and descriptions.
 
         Call this first. It is cheap and does not return column details.
         """
         tables = await guarded(warehouse.list_tables(schema))
-        return {"tables": tables, "count": len(tables)}
+        return _result({"tables": tables, "count": len(tables)})
 
     @mcp.tool(annotations=READ_ONLY)
     async def describe_table(
@@ -87,22 +98,22 @@ def build_server(settings: Settings) -> MCPServer:
             str, Field(description="Table name, optionally schema-qualified, e.g. 'orders' or 'public.orders'.")
         ],
         schema: Annotated[str | None, Field(description="Schema, if not given in the table name.")] = None,
-    ) -> dict[str, Any]:
+    ) -> CallToolResult:
         """Get one table's columns (name, type, nullable, description), primary key, foreign keys and indexes.
 
         Use the foreign keys to work out joins. Only describe the tables you need.
         """
-        return await guarded(warehouse.describe_table(table, schema))
+        return _result(await guarded(warehouse.describe_table(table, schema)))
 
     @mcp.tool(annotations=READ_ONLY)
     async def explain_query(
         query: Annotated[str, Field(description="A single SELECT statement.")],
-    ) -> dict[str, Any]:
+    ) -> CallToolResult:
         """Show the planner's estimated cost, row count and plan for a SELECT without running it.
 
         Use before a query that scans large tables or joins many tables.
         """
-        return await guarded(warehouse.explain(query))
+        return _result(await guarded(warehouse.explain(query)))
 
     @mcp.tool(annotations=READ_ONLY)
     async def run_query(
@@ -114,14 +125,14 @@ def build_server(settings: Settings) -> MCPServer:
             Field(description=f"Rows per page, 1 to {settings.max_page_size}. Default {settings.default_page_size}."),
         ] = None,
         offset: Annotated[int, Field(description="Row offset for paging. Use next_offset from the previous page.")] = 0,
-    ) -> dict[str, Any]:
+    ) -> CallToolResult:
         """Run one read-only SELECT and return a page of rows as {columns, rows, has_more, next_offset}.
 
         The server caps rows per page and enforces a timeout. Prefer GROUP BY and
         aggregates over pulling raw rows, and add ORDER BY when paging.
         """
         page = await guarded(warehouse.run_query(query, limit=limit, offset=offset))
-        return page.to_dict()
+        return _result(page.to_dict())
 
     return mcp
 

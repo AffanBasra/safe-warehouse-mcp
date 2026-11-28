@@ -35,6 +35,15 @@ async def test_lists_all_four_tools_as_read_only(settings):
     assert all(t.annotations.read_only_hint for t in tools.values())
 
 
+async def test_tool_results_are_compact_json(settings):
+    # The text block is what most clients show the model, so whitespace costs tokens.
+    async with Client(build_server(settings)) as client:
+        result = await client.call_tool("run_query", {"query": "SELECT * FROM orders ORDER BY order_id", "limit": 20})
+    text = result.content[0].text
+    assert "\n" not in text and ": " not in text
+    assert json.loads(text) == result.structured_content
+
+
 async def test_list_tables_hides_ungranted_schema(settings):
     async with Client(build_server(settings)) as client:
         data = payload(await client.call_tool("list_tables", {}))

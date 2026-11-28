@@ -207,59 +207,66 @@
       "doc": "MCP server: exposes a Postgres warehouse to Claude as four read-only tools."
     },
     {
+      "id": "warehouse_mcp.server._result",
+      "kind": "function",
+      "file": "src/warehouse_mcp/server.py",
+      "line": 46,
+      "doc": "Compact JSON text plus the same data as structured content."
+    },
+    {
       "id": "warehouse_mcp.server.build_server",
       "kind": "function",
       "file": "src/warehouse_mcp/server.py",
-      "line": 45,
+      "line": 56,
       "doc": null
     },
     {
       "id": "warehouse_mcp.server.build_server.lifespan",
       "kind": "function",
       "file": "src/warehouse_mcp/server.py",
-      "line": 49,
+      "line": 60,
       "doc": null
     },
     {
       "id": "warehouse_mcp.server.build_server.guarded",
       "kind": "function",
       "file": "src/warehouse_mcp/server.py",
-      "line": 64,
+      "line": 75,
       "doc": null
     },
     {
       "id": "warehouse_mcp.server.build_server.list_tables",
       "kind": "tool",
       "file": "src/warehouse_mcp/server.py",
-      "line": 72,
+      "line": 83,
       "doc": "List the tables and views you can query, with estimated row counts and descriptions."
     },
     {
       "id": "warehouse_mcp.server.build_server.describe_table",
       "kind": "tool",
       "file": "src/warehouse_mcp/server.py",
-      "line": 85,
+      "line": 96,
       "doc": "Get one table's columns (name, type, nullable, description), primary key, foreign keys and indexes."
     },
     {
       "id": "warehouse_mcp.server.build_server.explain_query",
       "kind": "tool",
       "file": "src/warehouse_mcp/server.py",
-      "line": 98,
+      "line": 109,
       "doc": "Show the planner's estimated cost, row count and plan for a SELECT without running it."
     },
     {
       "id": "warehouse_mcp.server.build_server.run_query",
       "kind": "tool",
       "file": "src/warehouse_mcp/server.py",
-      "line": 108,
+      "line": 119,
       "doc": "Run one read-only SELECT and return a page of rows as {columns, rows, has_more, next_offset}."
     },
     {
       "id": "warehouse_mcp.server.main",
       "kind": "function",
       "file": "src/warehouse_mcp/server.py",
-      "line": 129,
+      "line": 140,
       "doc": null
     },
     {
@@ -318,178 +325,185 @@
       "doc": null
     },
     {
-      "id": "tests.test_integration.test_list_tables_hides_ungranted_schema",
+      "id": "tests.test_integration.test_tool_results_are_compact_json",
       "kind": "test",
       "file": "tests/test_integration.py",
       "line": 38,
       "doc": null
     },
     {
+      "id": "tests.test_integration.test_list_tables_hides_ungranted_schema",
+      "kind": "test",
+      "file": "tests/test_integration.py",
+      "line": 47,
+      "doc": null
+    },
+    {
       "id": "tests.test_integration.test_describe_table_returns_columns_and_foreign_keys",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 49,
+      "line": 58,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_describe_table_accepts_schema_in_both_places",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 59,
+      "line": 68,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_describe_table_rejects_conflicting_schemas",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 65,
+      "line": 74,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_describe_table_folds_unquoted_names_like_postgres",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 72,
+      "line": 81,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_describe_table_keeps_case_of_quoted_names",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 78,
+      "line": 87,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_hidden_table_names_do_not_leak_through_the_catalog",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 85,
+      "line": 94,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_describe_unknown_table_gives_actionable_error",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 93,
+      "line": 102,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_run_query_pages_results",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 99,
+      "line": 108,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_row_cap_applies_even_without_limit",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 111,
+      "line": 120,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_paging_without_order_by_is_rejected",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 118,
+      "line": 127,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_big_numerics_keep_every_digit",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 126,
+      "line": 135,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_audit_log_does_not_contain_query_values",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 135,
+      "line": 144,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_limit_above_max_is_rejected",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 147,
+      "line": 156,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_values_are_json_safe_and_long_text_is_truncated",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 153,
+      "line": 162,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_writes_are_rejected_with_reason",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 164,
+      "line": 173,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_timeout_is_enforced",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 170,
+      "line": 179,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_cost_guard_blocks_expensive_query",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 178,
+      "line": 187,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_explain_returns_plan",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 187,
+      "line": 196,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_finds_the_planted_incident",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 194,
+      "line": 203,
       "doc": "The kind of root-cause query Claude should end up writing."
     },
     {
       "id": "tests.test_integration.test_read_only_transaction_blocks_writes_that_skip_the_guard",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 213,
+      "line": 222,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_role_cannot_read_ungranted_schema_even_if_allowlisted",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 225,
+      "line": 234,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_wrong_password_fails_fast_and_mentions_port_clash",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 236,
+      "line": 245,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_nothing_listening_says_start_the_database",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 244,
+      "line": 253,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_guard_blocks_every_risky_function_this_postgres_has",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 250,
+      "line": 259,
       "doc": null
     },
     {
@@ -828,6 +842,11 @@
     },
     {
       "source": "warehouse_mcp.server",
+      "target": "warehouse_mcp.server._result",
+      "kind": "defines"
+    },
+    {
+      "source": "warehouse_mcp.server",
       "target": "warehouse_mcp.server.build_server",
       "kind": "defines"
     },
@@ -1008,12 +1027,22 @@
     },
     {
       "source": "warehouse_mcp.server.build_server.list_tables",
+      "target": "warehouse_mcp.server._result",
+      "kind": "calls"
+    },
+    {
+      "source": "warehouse_mcp.server.build_server.list_tables",
       "target": "warehouse_mcp.server.build_server.guarded",
       "kind": "calls"
     },
     {
       "source": "warehouse_mcp.server.build_server.list_tables",
       "target": "warehouse_mcp.db.Warehouse.list_tables",
+      "kind": "calls"
+    },
+    {
+      "source": "warehouse_mcp.server.build_server.describe_table",
+      "target": "warehouse_mcp.server._result",
       "kind": "calls"
     },
     {
@@ -1028,12 +1057,22 @@
     },
     {
       "source": "warehouse_mcp.server.build_server.explain_query",
+      "target": "warehouse_mcp.server._result",
+      "kind": "calls"
+    },
+    {
+      "source": "warehouse_mcp.server.build_server.explain_query",
       "target": "warehouse_mcp.db.Warehouse.explain",
       "kind": "calls"
     },
     {
       "source": "warehouse_mcp.server.build_server.explain_query",
       "target": "warehouse_mcp.server.build_server.guarded",
+      "kind": "calls"
+    },
+    {
+      "source": "warehouse_mcp.server.build_server.run_query",
+      "target": "warehouse_mcp.server._result",
       "kind": "calls"
     },
     {
@@ -1073,6 +1112,16 @@
     },
     {
       "source": "tests.test_integration.test_lists_all_four_tools_as_read_only",
+      "target": "warehouse_mcp.server.build_server",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_tool_results_are_compact_json",
+      "target": "warehouse_mcp.server.build_server.run_query",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_tool_results_are_compact_json",
       "target": "warehouse_mcp.server.build_server",
       "kind": "tests"
     },
