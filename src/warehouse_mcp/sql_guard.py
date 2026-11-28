@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 
 import sqlglot
 from sqlglot import exp
-from sqlglot.errors import ParseError
+from sqlglot.errors import ParseError, SqlglotError
 
 # sqlglot logs a warning when it falls back to a raw Command node. We reject
 # those anyway, so keep the noise off stderr.
@@ -191,7 +191,7 @@ def redact_literals(sql: str) -> str:
     """
     try:
         statements = [s for s in sqlglot.parse(sql, read="postgres") if s is not None]
-    except Exception:  # logging must never fail, whatever the model sent
+    except SqlglotError:  # logging must never fail, whatever the model sent
         return f"<unparseable SQL, {len(sql)} chars>"
     out = []
     for statement in statements:
