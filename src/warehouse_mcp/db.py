@@ -332,6 +332,11 @@ class Warehouse:
             raise WarehouseError(f"limit must be between 1 and {self.settings.max_page_size}.")
         if offset < 0:
             raise WarehouseError("offset must be >= 0.")
+        if offset > 0 and not validated.ordered:
+            raise WarehouseError(
+                "Paging (offset > 0) needs an ORDER BY on a unique column, or pages can skip or repeat rows. "
+                "Add ORDER BY and run the query again from offset 0."
+            )
 
         if self.settings.max_query_cost > 0:
             estimate = await self.explain(validated.sql)

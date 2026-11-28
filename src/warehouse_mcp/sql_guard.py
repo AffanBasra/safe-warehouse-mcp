@@ -114,6 +114,7 @@ class ValidatedQuery:
 
     sql: str
     tables: list[str] = field(default_factory=list)
+    ordered: bool = False  # True if the outermost query has ORDER BY
 
 
 def _function_name(node: exp.Func) -> str:
@@ -176,4 +177,9 @@ def validate_select(sql: str, allowed_schemas: frozenset[str] | None = None) -> 
             raise QueryRejected(f"Schema '{schema}' is not exposed. Allowed: {', '.join(sorted(allowed_schemas))}.")
         tables.append(f"{schema}.{name}" if schema else name)
 
-    return ValidatedQuery(sql=tree.sql(dialect="postgres", comments=False), tables=sorted(set(tables)))
+    outer = tree
+    while isinstance(outer, exp.Subquery):
+        outer = outer.this
+    ordered = outer.args.get("order") is not None
+
+    return ValidatedQuery(sql=tree.sql(dialect="postgres", comments=False), tables=sorted(set(tables)), ordered=ordered)

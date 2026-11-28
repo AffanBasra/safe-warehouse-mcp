@@ -43,7 +43,9 @@ await wh.describe_table("Orders")
 
 ## Gaps and limitations
 
-### 4. 🟡 Paging without `ORDER BY` is not stable
+### 4. ✅ FIXED: Paging without `ORDER BY` is not stable
+**Fixed:** `validate_select` reports `ordered`; `run_query` rejects `offset > 0` when the outer query has no `ORDER BY`. Tests: `test_reports_whether_the_result_is_ordered`, `test_paging_without_order_by_is_rejected`. Not fixed: each page still re-runs the query (keyset paging would fix that).
+
 `OFFSET` paging on an unordered query can return rows twice or skip them. Each page also re-runs the whole query.
 **Options:** reject `offset > 0` when the query has no `ORDER BY` (easy to detect in the AST), or add keyset paging.
 

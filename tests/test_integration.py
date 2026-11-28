@@ -105,6 +105,14 @@ async def test_row_cap_applies_even_without_limit(settings):
     assert data["has_more"] is True
 
 
+async def test_paging_without_order_by_is_rejected(settings):
+    async with Client(build_server(settings)) as client:
+        first = payload(await client.call_tool("run_query", {"query": "SELECT * FROM orders"}))
+        msg = error_text(await client.call_tool("run_query", {"query": "SELECT * FROM orders", "offset": 20}))
+    assert first["row_count"] > 0  # the first page is still fine without ORDER BY
+    assert "ORDER BY" in msg
+
+
 async def test_big_numerics_keep_every_digit(settings):
     query = "SELECT 12345678901234567.89::numeric AS big, 1234.50::numeric(12,2) AS money"
     async with Client(build_server(settings)) as client:

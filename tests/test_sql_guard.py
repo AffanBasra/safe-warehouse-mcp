@@ -81,3 +81,18 @@ def test_no_schema_allowlist_means_no_schema_check():
 def test_function_names_are_case_insensitive():
     with pytest.raises(QueryRejected, match="pg_sleep"):
         validate_select("SELECT PG_SLEEP(1)", PUBLIC)
+
+
+@pytest.mark.parametrize(
+    "sql, ordered",
+    [
+        ("SELECT * FROM orders ORDER BY order_id", True),
+        ("SELECT 1 UNION ALL SELECT 2 ORDER BY 1", True),
+        ("(SELECT * FROM orders ORDER BY order_id)", True),
+        ("SELECT * FROM orders", False),
+        # ORDER BY inside a CTE does not order the outer result.
+        ("WITH x AS (SELECT * FROM orders ORDER BY order_id) SELECT * FROM x", False),
+    ],
+)
+def test_reports_whether_the_result_is_ordered(sql, ordered):
+    assert validate_select(sql, PUBLIC).ordered is ordered
