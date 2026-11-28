@@ -49,7 +49,9 @@ await wh.describe_table("Orders")
 `OFFSET` paging on an unordered query can return rows twice or skip them. Each page also re-runs the whole query.
 **Options:** reject `offset > 0` when the query has no `ORDER BY` (easy to detect in the AST), or add keyset paging.
 
-### 5. 🟡 Function deny list will always be incomplete
+### 5. ✅ FIXED (mitigated): Function deny list will always be incomplete
+**Fixed:** the guard also denies whole families by prefix (`pg_ls_`, `lo_`, `pg_replication_`...) and `*_to_xml*`. `test_guard_blocks_every_risky_function_this_postgres_has` asks the live Postgres for risky functions and fails if any gets through, so a Postgres upgrade is checked. Extensions with new names still need adding by hand; layers 2 and 3 still back this up.
+
 New Postgres versions and extensions add functions (`pg_logical_emit_message`, `adminpack`'s `pg_file_write`...). Layers 2 and 3 cover this, but the error Claude sees is worse.
 **Option:** switch to an allow list of safe function families and measure how many normal analytics queries break.
 

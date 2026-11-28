@@ -103,6 +103,40 @@ DENIED_FUNCTIONS: frozenset[str] = frozenset(
     }
 )
 
+# Whole families, so new members (a future pg_ls_* or lo_*) are blocked too.
+DENIED_PREFIXES: tuple[str, ...] = (
+    "pg_sleep",
+    "pg_read",  # files
+    "pg_ls_",
+    "pg_stat_file",
+    "pg_file",
+    "lo_",  # large objects
+    "dblink",
+    "pg_logical_",  # replication and WAL
+    "pg_replication_",
+    "pg_create_",
+    "pg_drop_",
+    "pg_copy_",
+    "pg_switch_wal",
+    "pg_wal_replay",
+    "pg_backup",
+    "pg_promote",
+    "pg_terminate",  # other sessions and server admin
+    "pg_cancel",
+    "pg_reload",
+    "pg_rotate",
+    "pg_log_backend",
+    "pg_stat_reset",
+    "pg_import_",
+    "pg_advisory",  # locks
+    "pg_try_advisory",
+)
+DENIED_SUBSTRINGS: tuple[str, ...] = ("_to_xml",)  # query_to_xml, schema_to_xml, database_to_xml...
+
+
+def _is_denied(name: str) -> bool:
+    return name in DENIED_FUNCTIONS or name.startswith(DENIED_PREFIXES) or any(s in name for s in DENIED_SUBSTRINGS)
+
 
 class QueryRejected(ValueError):
     """Raised when a query fails validation. The message is safe to show Claude."""
@@ -163,7 +197,7 @@ def validate_select(sql: str, allowed_schemas: frozenset[str] | None = None) -> 
 
     for func in tree.find_all(exp.Func):
         name = _function_name(func)
-        if name in DENIED_FUNCTIONS:
+        if _is_denied(name):
             raise QueryRejected(f"Function {name}() is not allowed.")
 
     cte_names = {cte.alias_or_name.lower() for cte in tree.find_all(exp.CTE)}

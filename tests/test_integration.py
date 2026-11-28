@@ -8,6 +8,7 @@ from psycopg.conninfo import make_conninfo
 
 from warehouse_mcp.db import Warehouse, WarehouseError
 from warehouse_mcp.server import build_server
+from warehouse_mcp.sql_guard import QueryRejected, validate_select
 
 from .conftest import make_settings, requires_db
 
@@ -223,3 +224,29 @@ async def test_nothing_listening_says_start_the_database():
     wh = Warehouse(make_settings(dsn="postgresql://claude_readonly:x@127.0.0.1:1/shop"))
     with pytest.raises(WarehouseError, match="Is the database running"):
         await wh.open()
+
+
+async def test_guard_blocks_every_risky_function_this_postgres_has():
+    # Ask the real server which risky functions exist, so a new Postgres version
+    # that adds one to these families makes this test fail until we block it.
+    families = (
+        r"^(pg_sleep|pg_read|pg_ls_|pg_stat_file|pg_file|lo_|dblink|pg_logical_|pg_replication_|pg_create_"
+        r"|pg_drop_|pg_copy_|pg_terminate|pg_cancel|pg_reload|pg_rotate|pg_advisory|pg_try_advisory|pg_notify"
+        r"|set_config|pg_stat_reset|pg_switch_wal|pg_backup|pg_promote|pg_wal_replay|pg_log_backend|pg_import_"
+        r"|nextval|setval)|_to_xml"
+    )
+    wh = Warehouse(make_settings())
+    await wh.open()
+    try:
+        _, rows = await wh._fetch("SELECT DISTINCT proname FROM pg_proc WHERE proname ~ %s ORDER BY 1", (families,))
+    finally:
+        await wh.close()
+    assert len(rows) > 50
+    missed = []
+    for (name,) in rows:
+        try:
+            validate_select(f"SELECT {name}()", None)
+            missed.append(name)
+        except QueryRejected:
+            pass
+    assert missed == []
