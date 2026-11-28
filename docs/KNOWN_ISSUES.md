@@ -77,7 +77,8 @@ Structured results are sent indented, which costs tokens on big pages.
 With `WAREHOUSE_MAX_QUERY_COST` on, `run_query` runs `EXPLAIN` then the query, each in its own transaction.
 **Option:** run both in one `_fetch`-style transaction.
 
-### 9. 🟡 Dockerfile and docker compose `mcp` service are untested
+### 9. ✅ FIXED: Dockerfile and docker compose `mcp` service are untested
+**Fixed:** ran both against Docker Desktop. The image builds, an MCP client gets answers over `docker compose run -T mcp`, `hr` is blocked, logs stay on stderr. Added `LICENSE`/`NOTICE` to the image (Apache 2.0 requires them). CI now builds the image and starts it; a bad DSN exits 1.
 They were written without a Docker daemon. Run `docker compose --profile mcp run --rm -T mcp` and fix whatever breaks.
 
 ---

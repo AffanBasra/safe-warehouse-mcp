@@ -50,3 +50,11 @@ jobs:
         env:
           WAREHOUSE_TEST_DSN: postgresql://claude_readonly:readonly_dev_only@localhost:5432/shop
         run: pytest -v
+
+      - name: Docker image builds, starts and logs in
+        run: |
+          docker build -t safe-warehouse-mcp .
+          # stdin is closed, so the server logs in, then exits 0. A bad DSN exits 1.
+          docker run --rm -i --network host \
+            -e WAREHOUSE_DSN=postgresql://claude_readonly:readonly_dev_only@localhost:5432/shop \
+            safe-warehouse-mcp < /dev/null
