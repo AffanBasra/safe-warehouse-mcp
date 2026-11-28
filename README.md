@@ -100,15 +100,17 @@ export WAREHOUSE_TEST_DSN=postgresql://claude_readonly:readonly_dev_only@localho
 pytest
 ```
 
-### Install as a Claude Desktop extension (easiest)
+### Install as a Claude Desktop plugin (easiest)
 
-Download `safe-warehouse-mcp.mcpb` from the releases page, or build it yourself:
+Build the plugin zip from the committed files:
 
 ```bash
-npx @anthropic-ai/mcpb pack . dist/safe-warehouse-mcp.mcpb
+git archive --format=zip -o dist/safe-warehouse-mcp.zip HEAD .claude-plugin pyproject.toml README.md LICENSE NOTICE src
 ```
 
-Double-click the file (or Settings → Extensions → Install). Claude Desktop asks for the database URL, then installs Python and the dependencies itself with `uv`. You need [uv](https://docs.astral.sh/uv/) on your PATH.
+In Claude Desktop: Settings → Plugins → Add → upload `dist/safe-warehouse-mcp.zip`. It asks for the database URL (stored in your system's secure credential store), then runs the server with `uv`, which installs Python and the dependencies. You need [uv](https://docs.astral.sh/uv/) on your PATH.
+
+Apps that take MCP bundles (`.mcpb`) can use `npx @anthropic-ai/mcpb pack . dist/safe-warehouse-mcp.mcpb` instead (see `manifest.json`).
 
 ### Connect Claude Desktop (manual config)
 

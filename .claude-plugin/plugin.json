@@ -1,0 +1,47 @@
+{
+  "name": "safe-warehouse-mcp",
+  "displayName": "Safe Warehouse",
+  "version": "0.1.0",
+  "description": "Read-only, enterprise-safe access to a Postgres data warehouse: list_tables, describe_table, explain_query, run_query.",
+  "author": {
+    "name": "Affan Ahmad Basra",
+    "url": "https://github.com/AffanBasra"
+  },
+  "homepage": "https://github.com/AffanBasra/safe-warehouse-mcp",
+  "repository": "https://github.com/AffanBasra/safe-warehouse-mcp",
+  "license": "Apache-2.0",
+  "keywords": ["postgres", "warehouse", "sql", "read-only", "analytics"],
+  "mcpServers": {
+    "warehouse": {
+      "command": "uv",
+      "args": ["run", "--directory", "${CLAUDE_PLUGIN_ROOT}", "safe-warehouse-mcp"],
+      "env": {
+        "WAREHOUSE_DSN": "${user_config.dsn}",
+        "WAREHOUSE_ALLOWED_SCHEMAS": "${user_config.allowed_schemas}",
+        "WAREHOUSE_MAX_QUERY_COST": "${user_config.max_query_cost}"
+      }
+    }
+  },
+  "userConfig": {
+    "dsn": {
+      "type": "string",
+      "title": "Database URL",
+      "description": "Postgres connection string for a READ-ONLY role, e.g. postgresql://claude_readonly:PASSWORD@localhost:5433/shop",
+      "sensitive": true,
+      "required": true
+    },
+    "allowed_schemas": {
+      "type": "string",
+      "title": "Allowed schemas",
+      "description": "Comma-separated schemas Claude may see.",
+      "default": "public"
+    },
+    "max_query_cost": {
+      "type": "number",
+      "title": "Max query cost",
+      "description": "Reject queries whose planner cost estimate is above this. 0 turns the check off.",
+      "default": 500000,
+      "min": 0
+    }
+  }
+}
