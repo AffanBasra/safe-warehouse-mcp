@@ -172,6 +172,37 @@ class ValidatedQuery:
     ordered: bool = False  # True if the outermost query has ORDER BY
 
 
+_LITERAL_NODES: tuple[type[exp.Expression], ...] = (
+    exp.Literal,
+    exp.RawString,  # $$dollar quoted$$
+    exp.ByteString,  # E'escaped'
+    exp.HexString,
+    exp.BitString,
+    exp.National,
+    exp.UnicodeString,
+)
+
+
+def redact_literals(sql: str) -> str:
+    """The query with every literal value replaced by ?, safe to write to logs.
+
+    `WHERE email = 'jane@client.com'` becomes `WHERE email = ?`. Comments are
+    dropped too. Raw commands and unparseable SQL are not echoed at all.
+    """
+    try:
+        statements = [s for s in sqlglot.parse(sql, read="postgres") if s is not None]
+    except Exception:  # logging must never fail, whatever the model sent
+        return f"<unparseable SQL, {len(sql)} chars>"
+    out = []
+    for statement in statements:
+        if isinstance(statement, exp.Command):
+            out.append(f"{statement.this} <redacted>")  # sqlglot keeps the rest as raw text
+            continue
+        clean = statement.transform(lambda n: exp.Var(this="?") if isinstance(n, _LITERAL_NODES) else n)
+        out.append(clean.sql(dialect="postgres", comments=False))
+    return "; ".join(out)
+
+
 def _function_name(node: exp.Func) -> str:
     if isinstance(node, exp.Anonymous):
         return str(node.this).lower()

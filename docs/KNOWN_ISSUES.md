@@ -59,7 +59,9 @@ New Postgres versions and extensions add functions (`pg_logical_emit_message`, `
 `SELECT ... FROM pg_class` (or `pg_attribute`, `pg_stat_all_tables`, `16384::regclass`, `to_regclass(...)`) showed that `hr.salaries` exists with column `salary_usd`. The data itself was always protected by the role (layer 3), but names can be sensitive.
 **Fixed:** the guard rejects unqualified `pg_*` relations, casts to `reg*` types, and object-lookup functions (`to_reg*`, `has_*`, `pg_get_*`, `obj_description`, size functions), and points Claude to `list_tables` / `describe_table`. Tests: `test_rejects_system_catalog_lookups`, `test_hidden_table_names_do_not_leak_through_the_catalog`. Limit: this is layer 1 only. A full fix keeps sensitive schemas in a separate database.
 
-### 6. 🟡 Audit log may contain sensitive values
+### 6. ✅ FIXED: Audit log may contain sensitive values
+**Fixed:** `_audit` logs `redact_literals(sql)`: every literal becomes `?`, comments are dropped, raw commands and unparseable SQL are not echoed. Tests: `test_redact_literals_for_logs`, `test_audit_log_does_not_contain_query_values`. Limit: the `error` field holds Postgres's message, which can quote a value (e.g. `invalid input syntax for type integer: "abc"`).
+
 `_audit` logs the full SQL. A query like `WHERE email = 'jane@client.com'` puts customer data in logs.
 **Option:** log a normalized form with literals replaced by `?` (sqlglot can do this by transforming `exp.Literal` nodes).
 

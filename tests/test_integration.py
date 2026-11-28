@@ -1,6 +1,7 @@
 """End-to-end tests: a real MCP client talks to the server, which talks to Postgres."""
 
 import json
+import logging
 
 import pytest
 from mcp import Client
@@ -129,6 +130,18 @@ async def test_big_numerics_keep_every_digit(settings):
     big, money = data["rows"][0]
     assert big == "12345678901234567.89"  # a float would drop the .89
     assert money == 1234.5  # small values that fit a float exactly stay numbers
+
+
+async def test_audit_log_does_not_contain_query_values(settings, caplog):
+    secret = "jane@client.com"
+    with caplog.at_level(logging.INFO, logger="warehouse_mcp.audit"):
+        async with Client(build_server(settings)) as client:
+            await client.call_tool("run_query", {"query": f"SELECT count(*) FROM customers WHERE email = '{secret}'"})
+            await client.call_tool("run_query", {"query": f"DELETE FROM customers WHERE email = '{secret}'"})
+    logged = [r.getMessage() for r in caplog.records if r.name == "warehouse_mcp.audit"]
+    assert len(logged) == 2
+    assert all(secret not in line for line in logged)
+    assert "email = ?" in logged[0]
 
 
 async def test_limit_above_max_is_rejected(settings):

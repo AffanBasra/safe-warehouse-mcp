@@ -18,7 +18,7 @@ from psycopg.conninfo import conninfo_to_dict
 from psycopg_pool import AsyncConnectionPool
 
 from .config import Settings
-from .sql_guard import QueryRejected, validate_select
+from .sql_guard import QueryRejected, redact_literals, validate_select
 
 audit = logging.getLogger("warehouse_mcp.audit")
 
@@ -396,4 +396,4 @@ class Warehouse:
 
     @staticmethod
     def _audit(tool: str, query: str, status: str, **extra: Any) -> None:
-        audit.info(json.dumps({"tool": tool, "status": status, "sql": query, **extra}, default=str))
+        audit.info(json.dumps({"tool": tool, "status": status, "sql": redact_literals(query), **extra}, default=str))

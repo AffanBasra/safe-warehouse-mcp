@@ -2,7 +2,7 @@
 
 import pytest
 
-from warehouse_mcp.sql_guard import QueryRejected, validate_select
+from warehouse_mcp.sql_guard import QueryRejected, redact_literals, validate_select
 
 PUBLIC = frozenset({"public"})
 
@@ -127,3 +127,20 @@ def test_rejects_system_catalog_lookups(sql):
 
 def test_catalog_check_does_not_block_ctes_or_normal_casts():
     validate_select("WITH pg_x AS (SELECT 1 AS a) SELECT a::text, now()::date FROM pg_x", PUBLIC)
+
+
+@pytest.mark.parametrize(
+    "sql, expected",
+    [
+        (
+            "SELECT * FROM customers WHERE email = 'jane@client.com' AND id IN (1, 2)",
+            "SELECT * FROM customers WHERE email = ? AND id IN (?, ?)",
+        ),
+        ("SELECT $$secret$$, E'x\ny', N'nat', U&'d\0061t'", "SELECT ?, ?, ?, ?"),
+        ("SELECT 1 /* jane@client.com */", "SELECT ?"),
+        ("SHOW 'jane@client.com'", "SHOW <redacted>"),
+        ("SELECT 'unclosed", "<unparseable SQL, 16 chars>"),
+    ],
+)
+def test_redact_literals_for_logs(sql, expected):
+    assert redact_literals(sql) == expected
