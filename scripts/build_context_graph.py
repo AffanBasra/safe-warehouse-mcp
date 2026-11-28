@@ -147,7 +147,7 @@ for path in sorted(PKG.glob("*.py")):
 # Resolve calls. A tool and a Warehouse method can share a name (run_query),
 # so a tool's call to `run_query` means the Warehouse method, not itself.
 for fid, body in bodies.items():
-    for name in called_names(body):
+    for name in sorted(called_names(body)):
         for target in defs_by_name.get(name, []):
             if (
                 target != fid
@@ -167,10 +167,10 @@ for path in sorted(TESTS.glob("test_*.py")):
         if isinstance(stmt, (ast.FunctionDef, ast.AsyncFunctionDef)) and stmt.name.startswith("test_"):
             tid = f"tests.{path.stem}.{stmt.name}"
             add_node(tid, "test", file=rel(path), line=stmt.lineno, doc=first_doc_line(stmt))
-            for tool in tool_calls_in(stmt):
+            for tool in sorted(tool_calls_in(stmt)):
                 if tool in tools_by_name:
                     add_edge(tid, tools_by_name[tool], "tests")
-            for name in called_names(stmt):
+            for name in sorted(called_names(stmt)):
                 for target in defs_by_name.get(name, []):
                     if nodes[target]["kind"] != "tool" and callable_from(tid, target):
                         add_edge(tid, target, "tests")
