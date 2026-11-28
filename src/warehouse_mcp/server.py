@@ -69,7 +69,7 @@ def build_server(settings: Settings) -> MCPServer:
         title="Safe Warehouse",
         website_url="https://github.com/AffanBasra/safe-warehouse-mcp",
         instructions=INSTRUCTIONS,
-        version="0.1.0",
+        version="0.1.1",
         lifespan=lifespan,
     )
 

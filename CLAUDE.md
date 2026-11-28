@@ -41,7 +41,7 @@ ruff check . && ruff format .
 WAREHOUSE_TEST_DSN=postgresql://claude_readonly:readonly_dev_only@localhost:5433/shop pytest
 git archive --format=zip -o dist/safe-warehouse-mcp.zip HEAD .claude-plugin pyproject.toml README.md LICENSE NOTICE src   # Claude Desktop plugin
 npx @anthropic-ai/mcpb pack . dist/safe-warehouse-mcp.mcpb   # MCP bundle for other apps
-# Keep the version in pyproject.toml, .claude-plugin/plugin.json and manifest.json the same.
+# Keep the version the same in pyproject.toml, .claude-plugin/plugin.json, manifest.json, src/warehouse_mcp/__init__.py and server.py.
 ```
 
 Without `WAREHOUSE_TEST_DSN`, only the unit tests in `tests/test_sql_guard.py` run.

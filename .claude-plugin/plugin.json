@@ -1,7 +1,7 @@
 {
   "name": "safe-warehouse-mcp",
   "displayName": "Safe Warehouse",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Read-only, enterprise-safe access to a Postgres data warehouse: list_tables, describe_table, explain_query, run_query.",
   "author": {
     "name": "Affan Ahmad Basra",
@@ -26,9 +26,9 @@
     "dsn": {
       "type": "string",
       "title": "Database URL",
-      "description": "Postgres connection string for a READ-ONLY role, e.g. postgresql://claude_readonly:PASSWORD@localhost:5433/shop",
+      "description": "Postgres connection string for a READ-ONLY role. Defaults to the demo warehouse (docker compose up -d db). Change it to your own read-only database.",
       "sensitive": true,
-      "required": true
+      "default": "postgresql://claude_readonly:readonly_dev_only@localhost:5433/shop"
     },
     "allowed_schemas": {
       "type": "string",
