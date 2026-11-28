@@ -16,6 +16,7 @@
   "homepage": "https://github.com/AffanBasra/safe-warehouse-mcp",
   "support": "https://github.com/AffanBasra/safe-warehouse-mcp/issues",
   "license": "Apache-2.0",
+  "icon": ".claude-plugin/icon.png",
   "keywords": ["postgres", "warehouse", "sql", "read-only", "analytics"],
   "server": {
     "type": "uv",
