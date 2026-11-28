@@ -1,11 +1,13 @@
 """MCP server: exposes a Postgres warehouse to Claude as four read-only tools."""
 
+import asyncio
 import logging
 import sys
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from typing import Annotated, Any
 
+import anyio
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
@@ -26,6 +28,15 @@ Work in this order so you never pull more schema or data than you need:
    pulling raw rows. Use ORDER BY when you page through results.
 
 Only single SELECT statements are accepted. Writes, DDL and risky functions are rejected.
+
+When a tool returns an error:
+- Read the message. It says what went wrong and what to try next. If you can fix the
+  query (add filters, narrow the date range, call list_tables), fix it and retry.
+- Retry at most twice. Never retry the same query unchanged.
+- If you still cannot get an answer, tell the user plainly: what you were trying to
+  find, what failed (quote the error), what you already tried, and what they can do
+  (for example: ask an admin for access to a schema).
+- Never guess or invent numbers to fill the gap. Say the answer is missing.
 """
 
 READ_ONLY = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False)
@@ -119,7 +130,12 @@ def main() -> None:
     # stdout is the MCP stdio channel. Anything we log must go to stderr.
     logging.basicConfig(stream=sys.stderr, level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
     settings = Settings.from_env()
-    build_server(settings).run()
+    server = build_server(settings)
+    if sys.platform == "win32":
+        # psycopg's async mode cannot run on Windows' default ProactorEventLoop.
+        anyio.run(server.run_stdio_async, backend_options={"loop_factory": asyncio.SelectorEventLoop})
+    else:
+        server.run()
 
 
 if __name__ == "__main__":

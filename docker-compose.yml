@@ -6,7 +6,7 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
     ports:
-      - "5432:5432"
+      - "5433:5432"  # host 5433, so it does not clash with a local Postgres on 5432
     volumes:
       # Runs 01_schema, 02_seed, 03_readonly_role on first start.
       - ./db/init:/docker-entrypoint-initdb.d:ro

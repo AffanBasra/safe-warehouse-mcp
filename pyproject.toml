@@ -8,9 +8,10 @@ version = "0.1.0"
 description = "Read-only, enterprise-safe MCP server that lets Claude explore a Postgres warehouse."
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "MIT" }
+license = "Apache-2.0"
 authors = [{ name = "Affan Ahmad Basra" }]
 dependencies = [
+    "anyio>=4",
     "mcp>=2.3,<3",
     "sqlglot>=30",
     "psycopg[binary]>=3.2",
@@ -19,7 +20,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "pytest-asyncio>=0.24", "ruff>=0.6"]
+dev = ["pytest>=8", "pytest-asyncio>=1.5", "ruff>=0.6"]
 
 [project.scripts]
 safe-warehouse-mcp = "warehouse_mcp.server:main"

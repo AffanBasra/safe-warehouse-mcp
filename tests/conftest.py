@@ -2,19 +2,27 @@
 
 Integration tests need a Postgres loaded with db/init/*.sql. Point at it with:
 
-    WAREHOUSE_TEST_DSN=postgresql://claude_readonly:readonly_dev_only@localhost:5432/shop
+    WAREHOUSE_TEST_DSN=postgresql://claude_readonly:readonly_dev_only@localhost:5433/shop
 
 `docker compose up -d db` gives you exactly that. Without the variable the
 integration tests are skipped and only the unit tests run.
 """
 
+import asyncio
 import os
+import sys
 
 import pytest
 
 from warehouse_mcp.config import Settings
 
 TEST_DSN = os.environ.get("WAREHOUSE_TEST_DSN")
+
+if sys.platform == "win32":
+    # psycopg's async mode cannot run on Windows' default ProactorEventLoop.
+    def pytest_asyncio_loop_factories(config, item):
+        return {"selector": asyncio.SelectorEventLoop}
+
 
 requires_db = pytest.mark.skipif(not TEST_DSN, reason="WAREHOUSE_TEST_DSN not set")
 

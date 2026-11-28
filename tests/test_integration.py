@@ -4,6 +4,7 @@ import json
 
 import pytest
 from mcp import Client
+from psycopg.conninfo import make_conninfo
 
 from warehouse_mcp.db import Warehouse, WarehouseError
 from warehouse_mcp.server import build_server
@@ -165,3 +166,17 @@ async def test_role_cannot_read_ungranted_schema_even_if_allowlisted():
             await wh.run_query("SELECT * FROM hr.salaries")
     finally:
         await wh.close()
+
+
+async def test_wrong_password_fails_fast_and_mentions_port_clash():
+    # A login failure is also what you see when another Postgres owns the port.
+    dsn = make_conninfo(make_settings().dsn, password="wrong")
+    wh = Warehouse(make_settings(dsn=dsn))
+    with pytest.raises(WarehouseError, match="another Postgres may be listening"):
+        await wh.open()
+
+
+async def test_nothing_listening_says_start_the_database():
+    wh = Warehouse(make_settings(dsn="postgresql://claude_readonly:x@127.0.0.1:1/shop"))
+    with pytest.raises(WarehouseError, match="Is the database running"):
+        await wh.open()

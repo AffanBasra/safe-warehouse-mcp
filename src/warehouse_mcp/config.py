@@ -32,7 +32,7 @@ class Settings:
         dsn = os.environ.get("WAREHOUSE_DSN")
         if not dsn:
             raise SystemExit(
-                "WAREHOUSE_DSN is not set. Example: postgresql://claude_readonly:readonly@localhost:5432/shop"
+                "WAREHOUSE_DSN is not set. Example: postgresql://claude_readonly:readonly@localhost:5433/shop"
             )
         schemas = os.environ.get("WAREHOUSE_ALLOWED_SCHEMAS", "public")
         allowed = frozenset(s.strip().lower() for s in schemas.split(",") if s.strip())

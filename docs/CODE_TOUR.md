@@ -92,7 +92,7 @@ Read in this order:
 ```bash
 docker compose up -d db
 pip install -e ".[dev]"
-export WAREHOUSE_TEST_DSN=postgresql://claude_readonly:readonly_dev_only@localhost:5432/shop
+export WAREHOUSE_TEST_DSN=postgresql://claude_readonly:readonly_dev_only@localhost:5433/shop
 pytest -v
 ```
 

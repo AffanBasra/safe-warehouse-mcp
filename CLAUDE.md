@@ -10,6 +10,15 @@ A read-only MCP server (Python, `mcp` SDK v2) that exposes a Postgres warehouse 
 
 Affan, a data engineer learning to be a Forward Deployed Engineer. He uses this repo to learn, not just to ship. When he asks how something works, explain in plain, simple English before changing code. Prefer small steps and show your reasoning. Keep replies short.
 
+## How to work
+
+Four principles from [andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills) (by Forrest Chang, based on Andrej Karpathy's notes on LLM coding pitfalls):
+
+1. **Think before coding.** Don't assume. Don't hide confusion. Surface tradeoffs. If unsure, ask; if a simpler approach exists, say so.
+2. **Simplicity first.** Minimum code that solves the problem. No features, abstractions or config that weren't asked for. No new files without asking.
+3. **Surgical changes.** Touch only what you must. Don't "improve" adjacent code, comments or formatting. Mention unrelated dead code, don't delete it.
+4. **Goal-driven execution.** Define success criteria and loop until verified. "Fix the bug" means: write a test that reproduces it, then make it pass.
+
 ## Map of the repo (read these before exploring blindly)
 
 - `docs/context-graph.json`: every module, function, tool, test, DB table and safety layer, with `calls`, `tests`, `imports`, `foreign_key` edges. Generated from the code. Use it to answer "what calls X" and "what tests cover X" before grepping.
@@ -26,10 +35,10 @@ Slash commands in `.claude/commands/`: `/tour`, `/explain <thing>`, `/fix-issue 
 ## Commands
 
 ```bash
-docker compose up -d db                      # demo warehouse on localhost:5432
+docker compose up -d db                      # demo warehouse on localhost:5433
 pip install -e ".[dev]"
 ruff check . && ruff format .
-WAREHOUSE_TEST_DSN=postgresql://claude_readonly:readonly_dev_only@localhost:5432/shop pytest
+WAREHOUSE_TEST_DSN=postgresql://claude_readonly:readonly_dev_only@localhost:5433/shop pytest
 ```
 
 Without `WAREHOUSE_TEST_DSN`, only the unit tests in `tests/test_sql_guard.py` run.
@@ -37,7 +46,7 @@ Without `WAREHOUSE_TEST_DSN`, only the unit tests in `tests/test_sql_guard.py` r
 ## Architecture rules
 
 - Three safety layers, in order: `sql_guard.validate_select` -> `READ ONLY` transaction in `db.Warehouse._fetch` -> `claude_readonly` DB role. Never remove a layer to make something work. Layer 3 is the real boundary.
-- All DB access goes through `Warehouse._fetch`. Do not open connections elsewhere; that is where the timeout, read-only mode and search_path are set.
+- All DB access goes through `Warehouse._fetch`. Do not open connections elsewhere; that is where the timeout, read-only mode and search_path are set. One exception: `Warehouse._check_can_log_in` logs in once at startup to turn login failures into clear errors. It runs no SQL; keep it that way.
 - Run `validate_select` on any SQL that came from the model. Use the `sql` it returns (normalized, comments stripped), never the raw input.
 - Errors meant for Claude are `QueryRejected` or `WarehouseError`; `server.guarded` turns them into `ToolError`. Any other exception shows Claude only a generic failure, so wrap expected failures.
 - Error messages should tell Claude what to do next ("add filters", "call list_tables").

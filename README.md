@@ -96,7 +96,7 @@ python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 
 # 3. Run the tests against it
-export WAREHOUSE_TEST_DSN=postgresql://claude_readonly:readonly_dev_only@localhost:5432/shop
+export WAREHOUSE_TEST_DSN=postgresql://claude_readonly:readonly_dev_only@localhost:5433/shop
 pytest
 ```
 
@@ -110,7 +110,7 @@ Add this to `claude_desktop_config.json` (Settings → Developer → Edit Config
     "warehouse": {
       "command": "/absolute/path/to/safe-warehouse-mcp/.venv/bin/safe-warehouse-mcp",
       "env": {
-        "WAREHOUSE_DSN": "postgresql://claude_readonly:readonly_dev_only@localhost:5432/shop",
+        "WAREHOUSE_DSN": "postgresql://claude_readonly:readonly_dev_only@localhost:5433/shop",
         "WAREHOUSE_ALLOWED_SCHEMAS": "public",
         "WAREHOUSE_MAX_QUERY_COST": "500000"
       }
@@ -127,7 +127,7 @@ To run the server in Docker instead, use `"command": "docker"` with `"args": ["c
 
 ```bash
 claude mcp add warehouse \
-  -e WAREHOUSE_DSN=postgresql://claude_readonly:readonly_dev_only@localhost:5432/shop \
+  -e WAREHOUSE_DSN=postgresql://claude_readonly:readonly_dev_only@localhost:5433/shop \
   -- /absolute/path/to/safe-warehouse-mcp/.venv/bin/safe-warehouse-mcp
 ```
 
@@ -190,4 +190,12 @@ tests/           guard unit tests + end-to-end tests through a real MCP client
 
 ## License
 
-MIT
+Licensed under the [Apache License 2.0](LICENSE). Free to use, change and share, including commercially.
+
+If you redistribute this project or a modified version, keep the `LICENSE` and `NOTICE` files and mark the files you changed, as the license requires.
+
+## Credit
+
+If you use this project, please credit it, for example in your README, docs or talk slides:
+
+> Based on [safe-warehouse-mcp](https://github.com/AffanBasra/safe-warehouse-mcp) by Affan Ahmad Basra.

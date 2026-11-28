@@ -14,6 +14,7 @@ from typing import Any
 
 import psycopg
 from psycopg import sql
+from psycopg.conninfo import conninfo_to_dict
 from psycopg_pool import AsyncConnectionPool
 
 from .config import Settings
@@ -32,6 +33,14 @@ _RELKIND = {
 
 class WarehouseError(RuntimeError):
     """A database-side failure with a message that is safe to show Claude."""
+
+
+def _first_fatal(text: str) -> str:
+    """Pull 'password authentication failed for user "x"' out of a long libpq error."""
+    for line in text.splitlines():
+        if "FATAL:" in line:
+            return line.split("FATAL:", 1)[1].strip()
+    return text.splitlines()[0].strip() if text else "unknown error"
 
 
 @dataclass
@@ -96,7 +105,36 @@ class Warehouse:
         await conn.set_read_only(True)
 
     async def open(self) -> None:
+        await self._check_can_log_in()
         await self.pool.open(wait=True, timeout=30)
+
+    async def _check_can_log_in(self) -> None:
+        """Log in once before the pool starts, so a bad DSN fails fast with a clear reason.
+
+        The pool hides the real error: it retries quietly and raises a generic
+        PoolTimeout after 30 s. This is the one connection opened outside
+        _fetch. It runs no SQL, it only logs in and out.
+        """
+        info = conninfo_to_dict(self.settings.dsn)
+        host, port = info.get("host") or "localhost", info.get("port") or "5432"
+        try:
+            conn = await psycopg.AsyncConnection.connect(self.settings.dsn, connect_timeout=10)
+        except psycopg.OperationalError as e:
+            text = str(e)
+            if "password authentication failed" in text or "does not exist" in text:
+                raise WarehouseError(
+                    f"Login to {host}:{port} failed: {_first_fatal(text)}. "
+                    f"If the user and password are right, another Postgres may be listening on port {port}. "
+                    f"Check with `netstat -ano | findstr :{port}` (Windows) or `lsof -i :{port}` (Mac/Linux), "
+                    "then stop that server or point WAREHOUSE_DSN at a different port."
+                ) from None
+            if "Connection refused" in text or "timeout expired" in text:
+                raise WarehouseError(
+                    f"Nothing answered at {host}:{port}. Is the database running? "
+                    "For the demo warehouse: `docker compose up -d db`."
+                ) from None
+            raise WarehouseError(f"Could not connect to {host}:{port}: {_first_fatal(text)}.") from None
+        await conn.close()
 
     async def close(self) -> None:
         await self.pool.close()
