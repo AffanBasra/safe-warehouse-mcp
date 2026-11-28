@@ -54,6 +54,19 @@ async def test_describe_table_returns_columns_and_foreign_keys(settings):
     assert any("orders_order_ts_idx" in i for i in data["indexes"])
 
 
+async def test_describe_table_accepts_schema_in_both_places(settings):
+    async with Client(build_server(settings)) as client:
+        data = payload(await client.call_tool("describe_table", {"table": "public.orders", "schema": "public"}))
+    assert any(c["name"] == "total_amount" for c in data["columns"])
+
+
+async def test_describe_table_rejects_conflicting_schemas(settings):
+    async with Client(build_server(settings)) as client:
+        msg = error_text(await client.call_tool("describe_table", {"table": "hr.salaries", "schema": "public"}))
+    assert "hr" in msg and "public" in msg
+    assert "not found" not in msg  # must be a conflict error, not a failed lookup
+
+
 async def test_describe_unknown_table_gives_actionable_error(settings):
     async with Client(build_server(settings)) as client:
         msg = error_text(await client.call_tool("describe_table", {"table": "nope"}))

@@ -174,8 +174,14 @@ class Warehouse:
 
     def _split_table_name(self, table: str, schema: str | None) -> tuple[str, str]:
         table = table.strip().strip('"')
-        if "." in table and schema is None:
-            schema, table = (p.strip().strip('"') for p in table.split(".", 1))
+        if "." in table:
+            given, table = (p.strip().strip('"') for p in table.split(".", 1))
+            if schema is not None and schema.strip().lower() != given.lower():
+                raise WarehouseError(
+                    f"Conflicting schemas: the table name says '{given}' but schema='{schema}'. "
+                    "Give the schema in one place only."
+                )
+            schema = given
         schema = (schema or self._default_schema()).lower()
         if schema not in self.settings.allowed_schemas:
             raise WarehouseError(

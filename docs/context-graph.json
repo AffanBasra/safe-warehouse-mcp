@@ -141,56 +141,56 @@
       "id": "warehouse_mcp.db.Warehouse._default_schema",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 186,
+      "line": 192,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse.list_tables",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 191,
+      "line": 197,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse.describe_table",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 224,
+      "line": 230,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse.explain",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 285,
+      "line": 291,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse.explain.walk",
       "kind": "function",
       "file": "src/warehouse_mcp/db.py",
-      "line": 290,
+      "line": 296,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse.run_query",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 308,
+      "line": 314,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse._validate",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 365,
+      "line": 371,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse._audit",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 373,
+      "line": 379,
       "doc": null
     },
     {
@@ -311,101 +311,115 @@
       "doc": null
     },
     {
-      "id": "tests.test_integration.test_describe_unknown_table_gives_actionable_error",
+      "id": "tests.test_integration.test_describe_table_accepts_schema_in_both_places",
       "kind": "test",
       "file": "tests/test_integration.py",
       "line": 57,
       "doc": null
     },
     {
-      "id": "tests.test_integration.test_run_query_pages_results",
+      "id": "tests.test_integration.test_describe_table_rejects_conflicting_schemas",
       "kind": "test",
       "file": "tests/test_integration.py",
       "line": 63,
       "doc": null
     },
     {
+      "id": "tests.test_integration.test_describe_unknown_table_gives_actionable_error",
+      "kind": "test",
+      "file": "tests/test_integration.py",
+      "line": 70,
+      "doc": null
+    },
+    {
+      "id": "tests.test_integration.test_run_query_pages_results",
+      "kind": "test",
+      "file": "tests/test_integration.py",
+      "line": 76,
+      "doc": null
+    },
+    {
       "id": "tests.test_integration.test_row_cap_applies_even_without_limit",
-      "kind": "test",
-      "file": "tests/test_integration.py",
-      "line": 75,
-      "doc": null
-    },
-    {
-      "id": "tests.test_integration.test_limit_above_max_is_rejected",
-      "kind": "test",
-      "file": "tests/test_integration.py",
-      "line": 82,
-      "doc": null
-    },
-    {
-      "id": "tests.test_integration.test_values_are_json_safe_and_long_text_is_truncated",
       "kind": "test",
       "file": "tests/test_integration.py",
       "line": 88,
       "doc": null
     },
     {
+      "id": "tests.test_integration.test_limit_above_max_is_rejected",
+      "kind": "test",
+      "file": "tests/test_integration.py",
+      "line": 95,
+      "doc": null
+    },
+    {
+      "id": "tests.test_integration.test_values_are_json_safe_and_long_text_is_truncated",
+      "kind": "test",
+      "file": "tests/test_integration.py",
+      "line": 101,
+      "doc": null
+    },
+    {
       "id": "tests.test_integration.test_writes_are_rejected_with_reason",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 99,
+      "line": 112,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_timeout_is_enforced",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 105,
+      "line": 118,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_cost_guard_blocks_expensive_query",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 113,
+      "line": 126,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_explain_returns_plan",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 122,
+      "line": 135,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_finds_the_planted_incident",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 129,
+      "line": 142,
       "doc": "The kind of root-cause query Claude should end up writing."
     },
     {
       "id": "tests.test_integration.test_read_only_transaction_blocks_writes_that_skip_the_guard",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 148,
+      "line": 161,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_role_cannot_read_ungranted_schema_even_if_allowlisted",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 160,
+      "line": 173,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_wrong_password_fails_fast_and_mentions_port_clash",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 171,
+      "line": 184,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_nothing_listening_says_start_the_database",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 179,
+      "line": 192,
       "doc": null
     },
     {
@@ -951,6 +965,26 @@
     },
     {
       "source": "tests.test_integration.test_describe_table_returns_columns_and_foreign_keys",
+      "target": "warehouse_mcp.server.build_server",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_describe_table_accepts_schema_in_both_places",
+      "target": "warehouse_mcp.server.build_server.describe_table",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_describe_table_accepts_schema_in_both_places",
+      "target": "warehouse_mcp.server.build_server",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_describe_table_rejects_conflicting_schemas",
+      "target": "warehouse_mcp.server.build_server.describe_table",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_describe_table_rejects_conflicting_schemas",
       "target": "warehouse_mcp.server.build_server",
       "kind": "tests"
     },

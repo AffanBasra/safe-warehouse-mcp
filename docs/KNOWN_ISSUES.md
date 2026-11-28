@@ -9,7 +9,9 @@ Difficulty: 🟢 small · 🟡 medium · 🔴 larger
 
 ## Bugs
 
-### 1. 🟢 `describe_table` breaks when the schema is given twice
+### 1. ✅ FIXED: `describe_table` breaks when the schema is given twice
+**Fixed:** `_split_table_name` always splits a dotted name, and raises "Conflicting schemas" if `schema=` disagrees. Tests: `test_describe_table_accepts_schema_in_both_places`, `test_describe_table_rejects_conflicting_schemas`.
+
 ```python
 await wh.describe_table("public.orders", schema="public")
 # WarehouseError: Table public.public.orders not found.
