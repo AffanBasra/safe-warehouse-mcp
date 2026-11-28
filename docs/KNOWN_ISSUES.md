@@ -19,7 +19,9 @@ await wh.describe_table("public.orders", schema="public")
 **Where:** `Warehouse._split_table_name`. It only splits on `.` when `schema is None`.
 **Fix idea:** always split a dotted name; if both are given and they disagree, raise a clear error.
 
-### 2. 🟢 Big numbers lose precision
+### 2. ✅ FIXED: Big numbers lose precision
+**Fixed:** `_to_json_safe` keeps a `Decimal` as a float only when it round-trips exactly, otherwise returns the exact digits as a string. Test: `test_big_numerics_keep_every_digit`.
+
 ```python
 await wh.run_query("SELECT 12345678901234567.89::numeric AS big")
 # rows: [[1.2345678901234568e+16]]   (the .89 is gone)

@@ -105,6 +105,15 @@ async def test_row_cap_applies_even_without_limit(settings):
     assert data["has_more"] is True
 
 
+async def test_big_numerics_keep_every_digit(settings):
+    query = "SELECT 12345678901234567.89::numeric AS big, 1234.50::numeric(12,2) AS money"
+    async with Client(build_server(settings)) as client:
+        data = payload(await client.call_tool("run_query", {"query": query}))
+    big, money = data["rows"][0]
+    assert big == "12345678901234567.89"  # a float would drop the .89
+    assert money == 1234.5  # small values that fit a float exactly stay numbers
+
+
 async def test_limit_above_max_is_rejected(settings):
     async with Client(build_server(settings)) as client:
         msg = error_text(await client.call_tool("run_query", {"query": "SELECT 1", "limit": 10_000}))

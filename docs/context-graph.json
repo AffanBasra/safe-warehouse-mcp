@@ -92,112 +92,112 @@
       "id": "warehouse_mcp.db.Warehouse",
       "kind": "class",
       "file": "src/warehouse_mcp/db.py",
-      "line": 96,
+      "line": 100,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse.__init__",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 97,
+      "line": 101,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse._configure",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 109,
+      "line": 113,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse.open",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 115,
+      "line": 119,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse._check_can_log_in",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 119,
+      "line": 123,
       "doc": "Log in once before the pool starts, so a bad DSN fails fast with a clear reason."
     },
     {
       "id": "warehouse_mcp.db.Warehouse.close",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 147,
+      "line": 151,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse._fetch",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 152,
+      "line": 156,
       "doc": "Run one statement in a locked-down read-only transaction."
     },
     {
       "id": "warehouse_mcp.db.Warehouse._split_table_name",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 183,
+      "line": 187,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse._default_schema",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 202,
+      "line": 206,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse.list_tables",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 207,
+      "line": 211,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse.describe_table",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 240,
+      "line": 244,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse.explain",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 301,
+      "line": 305,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse.explain.walk",
       "kind": "function",
       "file": "src/warehouse_mcp/db.py",
-      "line": 306,
+      "line": 310,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse.run_query",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 324,
+      "line": 328,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse._validate",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 381,
+      "line": 385,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse._audit",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 389,
+      "line": 393,
       "doc": null
     },
     {
@@ -367,80 +367,87 @@
       "doc": null
     },
     {
-      "id": "tests.test_integration.test_limit_above_max_is_rejected",
+      "id": "tests.test_integration.test_big_numerics_keep_every_digit",
       "kind": "test",
       "file": "tests/test_integration.py",
       "line": 108,
       "doc": null
     },
     {
+      "id": "tests.test_integration.test_limit_above_max_is_rejected",
+      "kind": "test",
+      "file": "tests/test_integration.py",
+      "line": 117,
+      "doc": null
+    },
+    {
       "id": "tests.test_integration.test_values_are_json_safe_and_long_text_is_truncated",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 114,
+      "line": 123,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_writes_are_rejected_with_reason",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 125,
+      "line": 134,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_timeout_is_enforced",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 131,
+      "line": 140,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_cost_guard_blocks_expensive_query",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 139,
+      "line": 148,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_explain_returns_plan",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 148,
+      "line": 157,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_finds_the_planted_incident",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 155,
+      "line": 164,
       "doc": "The kind of root-cause query Claude should end up writing."
     },
     {
       "id": "tests.test_integration.test_read_only_transaction_blocks_writes_that_skip_the_guard",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 174,
+      "line": 183,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_role_cannot_read_ungranted_schema_even_if_allowlisted",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 186,
+      "line": 195,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_wrong_password_fails_fast_and_mentions_port_clash",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 197,
+      "line": 206,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_nothing_listening_says_start_the_database",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 205,
+      "line": 214,
       "doc": null
     },
     {
@@ -1066,6 +1073,16 @@
     },
     {
       "source": "tests.test_integration.test_row_cap_applies_even_without_limit",
+      "target": "warehouse_mcp.server.build_server",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_big_numerics_keep_every_digit",
+      "target": "warehouse_mcp.server.build_server.run_query",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_big_numerics_keep_every_digit",
       "target": "warehouse_mcp.server.build_server",
       "kind": "tests"
     },

@@ -73,7 +73,11 @@ def _to_json_safe(value: Any, max_chars: int) -> tuple[Any, bool]:
     if isinstance(value, float):
         return value, False
     if isinstance(value, decimal.Decimal):
-        return (float(value) if value.is_finite() else str(value)), False
+        # Keep a float only if it round-trips exactly; otherwise send the exact
+        # digits as a string, so money like 12345678901234567.89 keeps its cents.
+        if value.is_finite() and decimal.Decimal(repr(float(value))) == value:
+            return float(value), False
+        return str(value), False
     if isinstance(value, (dt.datetime, dt.date, dt.time)):
         return value.isoformat(), False
     if isinstance(value, dt.timedelta):
