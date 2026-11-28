@@ -101,3 +101,29 @@ def test_function_names_are_case_insensitive():
 )
 def test_reports_whether_the_result_is_ordered(sql, ordered):
     assert validate_select(sql, PUBLIC).ordered is ordered
+
+
+@pytest.mark.parametrize(
+    "sql",
+    [
+        "SELECT relname FROM pg_class",
+        "SELECT a.attname FROM pg_attribute a JOIN pg_class c ON c.oid = a.attrelid",
+        "SELECT relname FROM pg_stat_all_tables WHERE schemaname = 'hr'",
+        "SELECT * FROM orders WHERE customer_id IN (SELECT oid FROM pg_namespace)",
+        "SELECT n::oid::regclass FROM generate_series(16384, 17000) AS n",
+        "SELECT CAST(16384 AS regclass)",
+        "SELECT to_regclass('hr.salaries')",
+        "SELECT has_table_privilege('hr.salaries', 'select')",
+        "SELECT pg_get_viewdef(16384)",
+        "SELECT obj_description(16384, 'pg_class')",
+        "SELECT pg_total_relation_size('hr.salaries')",
+    ],
+)
+def test_rejects_system_catalog_lookups(sql):
+    # These reveal the names of hidden tables. Claude should use list_tables / describe_table.
+    with pytest.raises(QueryRejected, match="list_tables"):
+        validate_select(sql, PUBLIC)
+
+
+def test_catalog_check_does_not_block_ctes_or_normal_casts():
+    validate_select("WITH pg_x AS (SELECT 1 AS a) SELECT a::text, now()::date FROM pg_x", PUBLIC)

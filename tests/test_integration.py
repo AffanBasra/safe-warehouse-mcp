@@ -81,6 +81,14 @@ async def test_describe_table_keeps_case_of_quoted_names(settings):
     assert "not found" in msg
 
 
+async def test_hidden_table_names_do_not_leak_through_the_catalog(settings):
+    query = "SELECT c.relname FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE n.nspname = 'hr'"
+    async with Client(build_server(settings)) as client:
+        msg = error_text(await client.call_tool("run_query", {"query": query}))
+    assert "salaries" not in msg
+    assert "list_tables" in msg
+
+
 async def test_describe_unknown_table_gives_actionable_error(settings):
     async with Client(build_server(settings)) as client:
         msg = error_text(await client.call_tool("describe_table", {"table": "nope"}))

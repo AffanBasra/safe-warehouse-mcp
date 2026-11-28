@@ -134,6 +134,27 @@ DENIED_PREFIXES: tuple[str, ...] = (
 DENIED_SUBSTRINGS: tuple[str, ...] = ("_to_xml",)  # query_to_xml, schema_to_xml, database_to_xml...
 
 
+# Functions that look up database objects by name or OID. They would reveal
+# that hidden tables (like hr.salaries) exist, even though their data stays
+# protected by the DB role. list_tables / describe_table already filter by privilege.
+CATALOG_FUNCTION_PREFIXES: tuple[str, ...] = (
+    "to_reg",  # to_regclass, to_regnamespace...
+    "has_",  # has_table_privilege, has_schema_privilege...
+    "pg_get_",
+    "pg_relation_",
+    "pg_table_size",
+    "pg_total_relation_size",
+    "pg_indexes_size",
+    "pg_describe_object",
+    "pg_identify_object",
+    "pg_stat_get_",
+    "obj_description",
+    "col_description",
+    "shobj_description",
+)
+_USE_TOOLS = "Use list_tables and describe_table to explore the schema."
+
+
 def _is_denied(name: str) -> bool:
     return name in DENIED_FUNCTIONS or name.startswith(DENIED_PREFIXES) or any(s in name for s in DENIED_SUBSTRINGS)
 
@@ -199,6 +220,14 @@ def validate_select(sql: str, allowed_schemas: frozenset[str] | None = None) -> 
         name = _function_name(func)
         if _is_denied(name):
             raise QueryRejected(f"Function {name}() is not allowed.")
+        if name.startswith(CATALOG_FUNCTION_PREFIXES):
+            raise QueryRejected(f"Function {name}() looks up database objects and is not allowed. {_USE_TOOLS}")
+
+    # Casting a number to regclass (16384::regclass) turns a guessed OID into a table name.
+    for cast in tree.find_all(exp.Cast):
+        target = cast.to.sql(dialect="postgres").lower()
+        if target.startswith("reg"):
+            raise QueryRejected(f"Casting to {target} looks up database objects and is not allowed. {_USE_TOOLS}")
 
     cte_names = {cte.alias_or_name.lower() for cte in tree.find_all(exp.CTE)}
     tables: list[str] = []
@@ -207,6 +236,10 @@ def validate_select(sql: str, allowed_schemas: frozenset[str] | None = None) -> 
         name = table.name.lower()
         if not schema and name in cte_names:
             continue
+        # pg_catalog is always on the search_path, so an unqualified pg_* name is
+        # a system catalog (pg_class, pg_stat_all_tables...) that lists hidden tables.
+        if not schema and name.startswith("pg_"):
+            raise QueryRejected(f"System catalog '{name}' is not available. {_USE_TOOLS}")
         if allowed_schemas is not None and schema and schema not in allowed_schemas:
             raise QueryRejected(f"Schema '{schema}' is not exposed. Allowed: {', '.join(sorted(allowed_schemas))}.")
         tables.append(f"{schema}.{name}" if schema else name)

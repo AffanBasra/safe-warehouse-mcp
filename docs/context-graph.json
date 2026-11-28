@@ -272,35 +272,35 @@
       "id": "warehouse_mcp.sql_guard._is_denied",
       "kind": "function",
       "file": "src/warehouse_mcp/sql_guard.py",
-      "line": 137,
+      "line": 158,
       "doc": null
     },
     {
       "id": "warehouse_mcp.sql_guard.QueryRejected",
       "kind": "class",
       "file": "src/warehouse_mcp/sql_guard.py",
-      "line": 141,
+      "line": 162,
       "doc": "Raised when a query fails validation. The message is safe to show Claude."
     },
     {
       "id": "warehouse_mcp.sql_guard.ValidatedQuery",
       "kind": "class",
       "file": "src/warehouse_mcp/sql_guard.py",
-      "line": 146,
+      "line": 167,
       "doc": "A query that passed validation, re-rendered from the AST."
     },
     {
       "id": "warehouse_mcp.sql_guard._function_name",
       "kind": "function",
       "file": "src/warehouse_mcp/sql_guard.py",
-      "line": 154,
+      "line": 175,
       "doc": null
     },
     {
       "id": "warehouse_mcp.sql_guard.validate_select",
       "kind": "function",
       "file": "src/warehouse_mcp/sql_guard.py",
-      "line": 160,
+      "line": 181,
       "doc": "Validate that `sql` is exactly one read-only SELECT."
     },
     {
@@ -353,122 +353,129 @@
       "doc": null
     },
     {
-      "id": "tests.test_integration.test_describe_unknown_table_gives_actionable_error",
+      "id": "tests.test_integration.test_hidden_table_names_do_not_leak_through_the_catalog",
       "kind": "test",
       "file": "tests/test_integration.py",
       "line": 84,
       "doc": null
     },
     {
+      "id": "tests.test_integration.test_describe_unknown_table_gives_actionable_error",
+      "kind": "test",
+      "file": "tests/test_integration.py",
+      "line": 92,
+      "doc": null
+    },
+    {
       "id": "tests.test_integration.test_run_query_pages_results",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 90,
+      "line": 98,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_row_cap_applies_even_without_limit",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 102,
+      "line": 110,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_paging_without_order_by_is_rejected",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 109,
+      "line": 117,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_big_numerics_keep_every_digit",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 117,
+      "line": 125,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_limit_above_max_is_rejected",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 126,
+      "line": 134,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_values_are_json_safe_and_long_text_is_truncated",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 132,
+      "line": 140,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_writes_are_rejected_with_reason",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 143,
+      "line": 151,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_timeout_is_enforced",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 149,
+      "line": 157,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_cost_guard_blocks_expensive_query",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 157,
+      "line": 165,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_explain_returns_plan",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 166,
+      "line": 174,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_finds_the_planted_incident",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 173,
+      "line": 181,
       "doc": "The kind of root-cause query Claude should end up writing."
     },
     {
       "id": "tests.test_integration.test_read_only_transaction_blocks_writes_that_skip_the_guard",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 192,
+      "line": 200,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_role_cannot_read_ungranted_schema_even_if_allowlisted",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 204,
+      "line": 212,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_wrong_password_fails_fast_and_mentions_port_clash",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 215,
+      "line": 223,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_nothing_listening_says_start_the_database",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 223,
+      "line": 231,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_guard_blocks_every_risky_function_this_postgres_has",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 229,
+      "line": 237,
       "doc": null
     },
     {
@@ -518,6 +525,20 @@
       "kind": "test",
       "file": "tests/test_sql_guard.py",
       "line": 102,
+      "doc": null
+    },
+    {
+      "id": "tests.test_sql_guard.test_rejects_system_catalog_lookups",
+      "kind": "test",
+      "file": "tests/test_sql_guard.py",
+      "line": 122,
+      "doc": null
+    },
+    {
+      "id": "tests.test_sql_guard.test_catalog_check_does_not_block_ctes_or_normal_casts",
+      "kind": "test",
+      "file": "tests/test_sql_guard.py",
+      "line": 128,
       "doc": null
     },
     {
@@ -1085,6 +1106,16 @@
       "kind": "tests"
     },
     {
+      "source": "tests.test_integration.test_hidden_table_names_do_not_leak_through_the_catalog",
+      "target": "warehouse_mcp.server.build_server.run_query",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_hidden_table_names_do_not_leak_through_the_catalog",
+      "target": "warehouse_mcp.server.build_server",
+      "kind": "tests"
+    },
+    {
       "source": "tests.test_integration.test_describe_unknown_table_gives_actionable_error",
       "target": "warehouse_mcp.server.build_server.describe_table",
       "kind": "tests"
@@ -1296,6 +1327,16 @@
     },
     {
       "source": "tests.test_sql_guard.test_reports_whether_the_result_is_ordered",
+      "target": "warehouse_mcp.sql_guard.validate_select",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_sql_guard.test_rejects_system_catalog_lookups",
+      "target": "warehouse_mcp.sql_guard.validate_select",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_sql_guard.test_catalog_check_does_not_block_ctes_or_normal_casts",
       "target": "warehouse_mcp.sql_guard.validate_select",
       "kind": "tests"
     },
