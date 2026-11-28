@@ -193,6 +193,26 @@ async def test_cost_guard_blocks_expensive_query():
     assert "Estimated cost" in msg
 
 
+async def test_cost_check_and_query_run_in_one_transaction():
+    wh = Warehouse(make_settings(max_query_cost=1_000_000))
+    calls = 0
+    real_fetch = wh._fetch
+
+    async def counting_fetch(*args, **kwargs):
+        nonlocal calls
+        calls += 1
+        return await real_fetch(*args, **kwargs)
+
+    wh._fetch = counting_fetch
+    await wh.open()
+    try:
+        page = await wh.run_query("SELECT count(*) FROM orders")
+    finally:
+        await wh.close()
+    assert page.row_count == 1
+    assert calls == 1  # EXPLAIN and the query share one _fetch, so one transaction
+
+
 async def test_explain_returns_plan(settings):
     async with Client(build_server(settings)) as client:
         data = payload(await client.call_tool("explain_query", {"query": "SELECT * FROM orders WHERE order_id = 5"}))

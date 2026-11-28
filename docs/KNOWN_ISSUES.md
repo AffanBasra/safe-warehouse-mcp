@@ -71,7 +71,9 @@ New Postgres versions and extensions add functions (`pg_logical_emit_message`, `
 Structured results are sent indented, which costs tokens on big pages.
 **Investigate:** how the MCP SDK v2 serializes structured output, and whether returning compact JSON text is better.
 
-### 8. 🟢 Cost check runs two queries
+### 8. ✅ FIXED: Cost check runs two queries
+**Fixed:** `_fetch(..., cost_check=sql)` runs `EXPLAIN` and the query in the same transaction and raises `QueryTooExpensive` if the estimate is over the limit. Test: `test_cost_check_and_query_run_in_one_transaction`.
+
 With `WAREHOUSE_MAX_QUERY_COST` on, `run_query` runs `EXPLAIN` then the query, each in its own transaction.
 **Option:** run both in one `_fetch`-style transaction.
 

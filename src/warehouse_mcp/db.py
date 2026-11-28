@@ -35,6 +35,16 @@ class WarehouseError(RuntimeError):
     """A database-side failure with a message that is safe to show Claude."""
 
 
+class QueryTooExpensive(WarehouseError):
+    """The planner's cost estimate is over WAREHOUSE_MAX_QUERY_COST."""
+
+    def __init__(self, cost: float, limit: int):
+        super().__init__(
+            f"Estimated cost {cost:.0f} is over the limit of {limit}. Add filters or aggregate before returning rows."
+        )
+        self.cost = cost
+
+
 def _first_fatal(text: str) -> str:
     """Pull 'password authentication failed for user "x"' out of a long libpq error."""
     for line in text.splitlines():
@@ -153,8 +163,14 @@ class Warehouse:
 
     # ------------------------------------------------------------------ helpers
 
-    async def _fetch(self, query: sql.Composable | str, params: Any = None) -> tuple[list[str], list[tuple]]:
-        """Run one statement in a locked-down read-only transaction."""
+    async def _fetch(
+        self, query: sql.Composable | str, params: Any = None, *, cost_check: sql.Composable | None = None
+    ) -> tuple[list[str], list[tuple]]:
+        """Run one statement in a locked-down read-only transaction.
+
+        With `cost_check`, first EXPLAIN that SQL in the same transaction and
+        raise QueryTooExpensive if its cost is over max_query_cost.
+        """
         schemas = sql.SQL(", ").join(sql.Identifier(s) for s in sorted(self.settings.allowed_schemas))
         async with self.pool.connection() as conn:
             try:
@@ -166,6 +182,11 @@ class Warehouse:
                     )
                     await cur.execute("SET LOCAL lock_timeout = '2s'")
                     await cur.execute(sql.SQL("SET LOCAL search_path = {}").format(schemas))
+                    if cost_check is not None:
+                        await cur.execute(sql.SQL("EXPLAIN (FORMAT JSON) ") + cost_check)
+                        cost = (await cur.fetchone())[0][0]["Plan"]["Total Cost"]
+                        if cost > self.settings.max_query_cost:
+                            raise QueryTooExpensive(cost, self.settings.max_query_cost)
                     await cur.execute(query, params)
                     columns = [d.name for d in cur.description] if cur.description else []
                     rows = await cur.fetchall() if cur.description else []
@@ -338,15 +359,6 @@ class Warehouse:
                 "Add ORDER BY and run the query again from offset 0."
             )
 
-        if self.settings.max_query_cost > 0:
-            estimate = await self.explain(validated.sql)
-            if estimate["total_cost"] > self.settings.max_query_cost:
-                self._audit("run_query", validated.sql, "rejected_cost", cost=estimate["total_cost"])
-                raise WarehouseError(
-                    f"Estimated cost {estimate['total_cost']:.0f} is over the limit of "
-                    f"{self.settings.max_query_cost}. Add filters or aggregate before returning rows."
-                )
-
         # Wrap the validated query so the row cap is enforced by Postgres, not
         # by trusting the model to add LIMIT. Fetch one extra row to know if
         # there is another page. limit/offset are ints we checked above.
@@ -355,9 +367,15 @@ class Warehouse:
             lim=sql.Literal(limit + 1),
             off=sql.Literal(offset),
         )
+        # The cost check EXPLAINs the unwrapped query (LIMIT would hide its real
+        # cost) in the same transaction as the query itself.
+        cost_check = sql.SQL(validated.sql) if self.settings.max_query_cost > 0 else None  # type: ignore[arg-type]
         started = time.perf_counter()
         try:
-            columns, rows = await self._fetch(wrapped)
+            columns, rows = await self._fetch(wrapped, cost_check=cost_check)
+        except QueryTooExpensive as e:
+            self._audit("run_query", validated.sql, "rejected_cost", cost=e.cost)
+            raise
         except WarehouseError as e:
             self._audit("run_query", validated.sql, "error", error=str(e))
             raise
