@@ -153,7 +153,8 @@ class Warehouse:
             if "Connection refused" in text or "timeout expired" in text:
                 raise WarehouseError(
                     f"Nothing answered at {host}:{port}. Is the database running? "
-                    "For the demo warehouse: `docker compose up -d db`."
+                    "For the demo warehouse: `docker compose up -d db`. "
+                    "For your own database: set WAREHOUSE_DSN in ~/.safe-warehouse-mcp.env."
                 ) from None
             raise WarehouseError(f"Could not connect to {host}:{port}: {_first_fatal(text)}.") from None
         await conn.close()

@@ -110,9 +110,18 @@ This repository is also a plugin marketplace. You need [uv](https://docs.astral.
 /plugin install safe-warehouse-mcp --marketplace AffanBasra/safe-warehouse-mcp
 ```
 
-On older versions: `/plugin marketplace add AffanBasra/safe-warehouse-mcp`, then `/plugin install safe-warehouse-mcp@affanbasra-plugins`. Claude Code asks for the database URL and stores it in your system's secure credential store.
+On older versions: `/plugin marketplace add AffanBasra/safe-warehouse-mcp`, then `/plugin install safe-warehouse-mcp@affanbasra-plugins`.
 
-**Claude Desktop:** Customize → Plugins → Add → Add marketplace → `AffanBasra/safe-warehouse-mcp`, then add **Safe Warehouse**. Desktop does not ask for settings: the database URL defaults to the demo warehouse. To use your own database, set it on the plugin's Settings tab.
+**Claude Desktop:** Customize → Plugins → Add → Add marketplace → `AffanBasra/safe-warehouse-mcp`, then add **Safe Warehouse**.
+
+The plugin connects to the demo warehouse by default. To use your own database, create a file named `.safe-warehouse-mcp.env` in your home folder (on Windows, `%USERPROFILE%\.safe-warehouse-mcp.env`) with your read-only connection string, then restart Claude:
+
+```
+WAREHOUSE_DSN=postgresql://claude_readonly:YOUR_PASSWORD@your-host:5432/your_db
+WAREHOUSE_ALLOWED_SCHEMAS=public
+```
+
+The plugin takes no settings from the app, because Claude Desktop drops a plugin's local server when its config uses plugin settings.
 
 The plugin runs a local server, so it is not in Anthropic's plugin directory: the directory accepts local servers only from verified organizations.
 
@@ -163,9 +172,11 @@ claude mcp add warehouse \
 
 ## Configuration
 
+Each setting comes from an environment variable first, then from `~/.safe-warehouse-mcp.env` (same names, `KEY=value` lines), then the default below.
+
 | Variable | Default | Purpose |
 |---|---|---|
-| `WAREHOUSE_DSN` | required | Connection string for a **read-only** login |
+| `WAREHOUSE_DSN` | demo warehouse on `localhost:5433` | Connection string for a **read-only** login |
 | `WAREHOUSE_ALLOWED_SCHEMAS` | `public` | Comma-separated schemas Claude may see |
 | `WAREHOUSE_DEFAULT_PAGE_SIZE` | `50` | Rows per page when Claude does not set `limit` |
 | `WAREHOUSE_MAX_PAGE_SIZE` | `200` | Hard ceiling on `limit` |

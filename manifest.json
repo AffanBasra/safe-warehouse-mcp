@@ -2,7 +2,7 @@
   "manifest_version": "0.4",
   "name": "safe-warehouse-mcp",
   "display_name": "Safe Warehouse",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Read-only, enterprise-safe access to a Postgres data warehouse.",
   "long_description": "Lets Claude explore a Postgres warehouse through four read-only tools: list_tables, describe_table, explain_query and run_query. Three safety layers: a SQL guard, READ ONLY transactions, and a read-only database role.",
   "author": {

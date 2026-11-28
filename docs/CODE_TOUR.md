@@ -16,7 +16,7 @@ Total: about 700 lines of Python and 200 lines of SQL. Budget 2 to 3 hours.
 - Fail fast: a bad env var raises `SystemExit` at startup with a clear message, not a confusing error mid-query.
 - `allowed_schemas` is a `frozenset`: fast `in` checks, and immutable.
 
-**Try:** run `python -m warehouse_mcp` with no `WAREHOUSE_DSN` set. Read the error.
+**Try:** run `python -m warehouse_mcp` with `WAREHOUSE_MAX_PAGE_SIZE=abc` set. Read the error. Then read where settings come from: environment variables, then `~/.safe-warehouse-mcp.env`, then the demo default.
 
 ---
 
