@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: shop
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"  # host 5433, so it does not clash with a local Postgres on 5432
+    volumes:
+      # Runs 01_schema, 02_seed, 03_readonly_role on first start.
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d shop"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  mcp:
+    build: .
+    # stdio server: start it with `docker compose run --rm -T mcp`
+    stdin_open: true
+    environment:
+      WAREHOUSE_DSN: postgresql://claude_readonly:readonly_dev_only@db:5432/shop
+      WAREHOUSE_ALLOWED_SCHEMAS: public
+      WAREHOUSE_MAX_QUERY_COST: "500000"
+    depends_on:
+      db:
+        condition: service_healthy
+    profiles: ["mcp"]

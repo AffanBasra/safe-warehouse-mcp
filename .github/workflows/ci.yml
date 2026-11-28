@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: shop
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres -d shop"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -e ".[dev]"
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Context graph is up to date
+        run: |
+          python scripts/build_context_graph.py
+          git diff --exit-code docs/ || (echo "Run: python scripts/build_context_graph.py" && exit 1)
+
+      - name: Load demo warehouse
+        env:
+          PGPASSWORD: postgres
+        run: |
+          for f in db/init/*.sql; do
+            psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d shop -f "$f"
+          done
+
+      - name: Test
+        env:
+          WAREHOUSE_TEST_DSN: postgresql://claude_readonly:readonly_dev_only@localhost:5432/shop
+        run: pytest -v
+
+      - name: Docker image builds, starts and logs in
+        run: |
+          docker build -t safe-warehouse-mcp .
+          # stdin is closed, so the server logs in, then exits 0. A bad DSN exits 1.
+          docker run --rm -i --network host \
+            -e WAREHOUSE_DSN=postgresql://claude_readonly:readonly_dev_only@localhost:5432/shop \
+            safe-warehouse-mcp < /dev/null

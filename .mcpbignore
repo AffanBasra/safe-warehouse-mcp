@@ -1,0 +1,25 @@
+# Keep the .mcpb small: only manifest.json, pyproject.toml, README, LICENSE, NOTICE and src/ are needed.
+.git/
+.github/
+.claude/
+.idea/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.env
+.env.example
+dist/
+build/
+*.mcpb
+tests/
+docs/
+db/
+scripts/
+Dockerfile
+docker-compose.yml
+CLAUDE.md
+uv.lock
