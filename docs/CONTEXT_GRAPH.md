@@ -196,12 +196,12 @@ Which tests touch each tool, method and function.
 | `server._result` (src/warehouse_mcp/server.py:46) | function | none directly |
 | `server.build_server` (src/warehouse_mcp/server.py:56) | function | 22: `test_audit_log_does_not_contain_query_values`, `test_big_numerics_keep_every_digit`, `test_cost_guard_blocks_expensive_query`, `test_describe_table_accepts_schema_in_both_places` ... |
 | `server.lifespan` (src/warehouse_mcp/server.py:60) | function | none directly |
-| `server.guarded` (src/warehouse_mcp/server.py:75) | function | none directly |
-| `server.list_tables` (src/warehouse_mcp/server.py:83) | tool | 1: `test_list_tables_hides_ungranted_schema` |
-| `server.describe_table` (src/warehouse_mcp/server.py:96) | tool | 6: `test_describe_table_accepts_schema_in_both_places`, `test_describe_table_folds_unquoted_names_like_postgres`, `test_describe_table_keeps_case_of_quoted_names`, `test_describe_table_rejects_conflicting_schemas` ... |
-| `server.explain_query` (src/warehouse_mcp/server.py:109) | tool | 1: `test_explain_returns_plan` |
-| `server.run_query` (src/warehouse_mcp/server.py:119) | tool | 13: `test_audit_log_does_not_contain_query_values`, `test_big_numerics_keep_every_digit`, `test_cost_guard_blocks_expensive_query`, `test_finds_the_planted_incident` ... |
-| `server.main` (src/warehouse_mcp/server.py:140) | function | none directly |
+| `server.guarded` (src/warehouse_mcp/server.py:76) | function | none directly |
+| `server.list_tables` (src/warehouse_mcp/server.py:84) | tool | 1: `test_list_tables_hides_ungranted_schema` |
+| `server.describe_table` (src/warehouse_mcp/server.py:97) | tool | 6: `test_describe_table_accepts_schema_in_both_places`, `test_describe_table_folds_unquoted_names_like_postgres`, `test_describe_table_keeps_case_of_quoted_names`, `test_describe_table_rejects_conflicting_schemas` ... |
+| `server.explain_query` (src/warehouse_mcp/server.py:110) | tool | 1: `test_explain_returns_plan` |
+| `server.run_query` (src/warehouse_mcp/server.py:120) | tool | 13: `test_audit_log_does_not_contain_query_values`, `test_big_numerics_keep_every_digit`, `test_cost_guard_blocks_expensive_query`, `test_finds_the_planted_incident` ... |
+| `server.main` (src/warehouse_mcp/server.py:141) | function | none directly |
 | `sql_guard._is_denied` (src/warehouse_mcp/sql_guard.py:158) | function | none directly |
 | `sql_guard.redact_literals` (src/warehouse_mcp/sql_guard.py:186) | function | 1: `test_redact_literals_for_logs` |
 | `sql_guard._function_name` (src/warehouse_mcp/sql_guard.py:206) | function | none directly |

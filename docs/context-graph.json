@@ -245,42 +245,42 @@
       "id": "warehouse_mcp.server.build_server.guarded",
       "kind": "function",
       "file": "src/warehouse_mcp/server.py",
-      "line": 75,
+      "line": 76,
       "doc": null
     },
     {
       "id": "warehouse_mcp.server.build_server.list_tables",
       "kind": "tool",
       "file": "src/warehouse_mcp/server.py",
-      "line": 83,
+      "line": 84,
       "doc": "List the tables and views you can query, with estimated row counts and descriptions."
     },
     {
       "id": "warehouse_mcp.server.build_server.describe_table",
       "kind": "tool",
       "file": "src/warehouse_mcp/server.py",
-      "line": 96,
+      "line": 97,
       "doc": "Get one table's columns (name, type, nullable, description), primary key, foreign keys and indexes."
     },
     {
       "id": "warehouse_mcp.server.build_server.explain_query",
       "kind": "tool",
       "file": "src/warehouse_mcp/server.py",
-      "line": 109,
+      "line": 110,
       "doc": "Show the planner's estimated cost, row count and plan for a SELECT without running it."
     },
     {
       "id": "warehouse_mcp.server.build_server.run_query",
       "kind": "tool",
       "file": "src/warehouse_mcp/server.py",
-      "line": 119,
+      "line": 120,
       "doc": "Run one read-only SELECT and return a page of rows as {columns, rows, has_more, next_offset}."
     },
     {
       "id": "warehouse_mcp.server.main",
       "kind": "function",
       "file": "src/warehouse_mcp/server.py",
-      "line": 140,
+      "line": 141,
       "doc": null
     },
     {
