@@ -100,17 +100,27 @@ export WAREHOUSE_TEST_DSN=postgresql://claude_readonly:readonly_dev_only@localho
 pytest
 ```
 
-### Install as a Claude Desktop plugin (easiest)
+### Install the plugin (easiest)
 
-Build the plugin zip from the committed files:
+This repository is also a plugin marketplace. You need [uv](https://docs.astral.sh/uv/) on your PATH; the plugin runs the server with `uv`, which installs Python and the dependencies.
 
-```bash
-git archive --format=zip -o dist/safe-warehouse-mcp.zip HEAD .claude-plugin pyproject.toml README.md LICENSE NOTICE src
+**Claude Code:**
+
+```
+/plugin install safe-warehouse-mcp --marketplace AffanBasra/safe-warehouse-mcp
 ```
 
-In Claude Desktop: Settings → Plugins → Add → upload `dist/safe-warehouse-mcp.zip`. It asks for the database URL (stored in your system's secure credential store), then runs the server with `uv`, which installs Python and the dependencies. You need [uv](https://docs.astral.sh/uv/) on your PATH.
+On older versions: `/plugin marketplace add AffanBasra/safe-warehouse-mcp`, then `/plugin install safe-warehouse-mcp@affanbasra-plugins`. Claude Code asks for the database URL and stores it in your system's secure credential store.
 
-Apps that take MCP bundles (`.mcpb`) can use `npx @anthropic-ai/mcpb pack . dist/safe-warehouse-mcp.mcpb` instead (see `manifest.json`).
+**Claude Desktop:** Customize → Plugins → Add → Add marketplace → `AffanBasra/safe-warehouse-mcp`, then add **Safe Warehouse**. Desktop does not ask for settings: the database URL defaults to the demo warehouse. To use your own database, set it on the plugin's Settings tab.
+
+The plugin runs a local server, so it is not in Anthropic's plugin directory: the directory accepts local servers only from verified organizations.
+
+| Where you use Claude | Use |
+|---|---|
+| Claude Code, and Cowork in the desktop app | The plugin (above) |
+| Regular chats in Claude Desktop | The `.mcpb` bundle: drag it onto the Claude Desktop window. Build it with `npx @anthropic-ai/mcpb pack . dist/safe-warehouse-mcp.mcpb`. |
+| Anything else | Manual config (below) |
 
 ### Connect Claude Desktop (manual config)
 

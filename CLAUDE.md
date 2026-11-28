@@ -39,7 +39,7 @@ docker compose up -d db                      # demo warehouse on localhost:5433
 pip install -e ".[dev]"
 ruff check . && ruff format .
 WAREHOUSE_TEST_DSN=postgresql://claude_readonly:readonly_dev_only@localhost:5433/shop pytest
-git archive --format=zip -o dist/safe-warehouse-mcp.zip HEAD .claude-plugin pyproject.toml README.md LICENSE NOTICE src   # Claude Desktop plugin
+git archive --format=zip -o dist/safe-warehouse-mcp.zip HEAD .claude-plugin pyproject.toml README.md LICENSE NOTICE src   # plugin zip for manual upload (users normally install from the marketplace: .claude-plugin/marketplace.json)
 npx @anthropic-ai/mcpb pack . dist/safe-warehouse-mcp.mcpb   # MCP bundle for other apps
 # Keep the version the same in pyproject.toml, .claude-plugin/plugin.json, manifest.json, src/warehouse_mcp/__init__.py and server.py.
 ```

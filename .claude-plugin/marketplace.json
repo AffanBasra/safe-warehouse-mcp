@@ -1,0 +1,15 @@
+{
+  "name": "affanbasra-plugins",
+  "description": "Plugins by Affan Ahmad Basra",
+  "owner": {
+    "name": "Affan Ahmad Basra",
+    "url": "https://github.com/AffanBasra"
+  },
+  "plugins": [
+    {
+      "name": "safe-warehouse-mcp",
+      "source": "./",
+      "description": "Read-only, enterprise-safe access to your own Postgres warehouse: list_tables, describe_table, explain_query, run_query."
+    }
+  ]
+}
