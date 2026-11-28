@@ -27,7 +27,9 @@ await wh.run_query("SELECT 12345678901234567.89::numeric AS big")
 **Where:** `_to_json_safe` turns every `Decimal` into a `float`. For money, this is a real problem.
 **Fix idea:** keep `float` when it round-trips exactly, otherwise return the string. Add a test with a 20-digit numeric.
 
-### 3. 🟢 Table names are case-sensitive
+### 3. ✅ FIXED: Table names are case-sensitive
+**Fixed:** `_split_table_name` follows Postgres: unquoted parts fold to lowercase, `"Quoted"` parts keep their case (`_ident`). Tests: `test_describe_table_folds_unquoted_names_like_postgres`, `test_describe_table_keeps_case_of_quoted_names`. Still open: a quoted name containing a dot (`"my.table"`) is split in the wrong place.
+
 ```python
 await wh.describe_table("Orders")
 # WarehouseError: Table public.Orders not found.

@@ -43,6 +43,14 @@ def _first_fatal(text: str) -> str:
     return text.splitlines()[0].strip() if text else "unknown error"
 
 
+def _ident(part: str) -> str:
+    """Postgres rule: "Quoted" keeps its case, unquoted folds to lowercase."""
+    part = part.strip()
+    if len(part) >= 2 and part.startswith('"') and part.endswith('"'):
+        return part[1:-1]
+    return part.lower()
+
+
 @dataclass
 class QueryPage:
     columns: list[str]
@@ -173,16 +181,18 @@ class Warehouse:
                 raise WarehouseError(f"Database error: {msg}.{hint}") from None
 
     def _split_table_name(self, table: str, schema: str | None) -> tuple[str, str]:
-        table = table.strip().strip('"')
+        table = table.strip()
         if "." in table:
-            given, table = (p.strip().strip('"') for p in table.split(".", 1))
-            if schema is not None and schema.strip().lower() != given.lower():
+            given, table = (_ident(p) for p in table.split(".", 1))
+            if schema is not None and _ident(schema) != given:
                 raise WarehouseError(
                     f"Conflicting schemas: the table name says '{given}' but schema='{schema}'. "
                     "Give the schema in one place only."
                 )
             schema = given
-        schema = (schema or self._default_schema()).lower()
+        else:
+            table = _ident(table)
+            schema = _ident(schema) if schema is not None else self._default_schema()
         if schema not in self.settings.allowed_schemas:
             raise WarehouseError(
                 f"Schema '{schema}' is not exposed. Allowed: {', '.join(sorted(self.settings.allowed_schemas))}."

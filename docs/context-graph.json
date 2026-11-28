@@ -61,136 +61,143 @@
       "doc": "Pull 'password authentication failed for user \"x\"' out of a long libpq error."
     },
     {
+      "id": "warehouse_mcp.db._ident",
+      "kind": "function",
+      "file": "src/warehouse_mcp/db.py",
+      "line": 46,
+      "doc": "Postgres rule: \"Quoted\" keeps its case, unquoted folds to lowercase."
+    },
+    {
       "id": "warehouse_mcp.db.QueryPage",
       "kind": "class",
       "file": "src/warehouse_mcp/db.py",
-      "line": 47,
+      "line": 55,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.QueryPage.to_dict",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 57,
+      "line": 65,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db._to_json_safe",
       "kind": "function",
       "file": "src/warehouse_mcp/db.py",
-      "line": 61,
+      "line": 69,
       "doc": "Convert a DB value to something JSON can hold. Returns (value, was_truncated)."
     },
     {
       "id": "warehouse_mcp.db.Warehouse",
       "kind": "class",
       "file": "src/warehouse_mcp/db.py",
-      "line": 88,
+      "line": 96,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse.__init__",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 89,
+      "line": 97,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse._configure",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 101,
+      "line": 109,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse.open",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 107,
+      "line": 115,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse._check_can_log_in",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 111,
+      "line": 119,
       "doc": "Log in once before the pool starts, so a bad DSN fails fast with a clear reason."
     },
     {
       "id": "warehouse_mcp.db.Warehouse.close",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 139,
+      "line": 147,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse._fetch",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 144,
+      "line": 152,
       "doc": "Run one statement in a locked-down read-only transaction."
     },
     {
       "id": "warehouse_mcp.db.Warehouse._split_table_name",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 175,
+      "line": 183,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse._default_schema",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 192,
+      "line": 202,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse.list_tables",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 197,
+      "line": 207,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse.describe_table",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 230,
+      "line": 240,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse.explain",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 291,
+      "line": 301,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse.explain.walk",
       "kind": "function",
       "file": "src/warehouse_mcp/db.py",
-      "line": 296,
+      "line": 306,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse.run_query",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 314,
+      "line": 324,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse._validate",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 371,
+      "line": 381,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse._audit",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 379,
+      "line": 389,
       "doc": null
     },
     {
@@ -325,101 +332,115 @@
       "doc": null
     },
     {
-      "id": "tests.test_integration.test_describe_unknown_table_gives_actionable_error",
+      "id": "tests.test_integration.test_describe_table_folds_unquoted_names_like_postgres",
       "kind": "test",
       "file": "tests/test_integration.py",
       "line": 70,
       "doc": null
     },
     {
-      "id": "tests.test_integration.test_run_query_pages_results",
+      "id": "tests.test_integration.test_describe_table_keeps_case_of_quoted_names",
       "kind": "test",
       "file": "tests/test_integration.py",
       "line": 76,
       "doc": null
     },
     {
+      "id": "tests.test_integration.test_describe_unknown_table_gives_actionable_error",
+      "kind": "test",
+      "file": "tests/test_integration.py",
+      "line": 83,
+      "doc": null
+    },
+    {
+      "id": "tests.test_integration.test_run_query_pages_results",
+      "kind": "test",
+      "file": "tests/test_integration.py",
+      "line": 89,
+      "doc": null
+    },
+    {
       "id": "tests.test_integration.test_row_cap_applies_even_without_limit",
-      "kind": "test",
-      "file": "tests/test_integration.py",
-      "line": 88,
-      "doc": null
-    },
-    {
-      "id": "tests.test_integration.test_limit_above_max_is_rejected",
-      "kind": "test",
-      "file": "tests/test_integration.py",
-      "line": 95,
-      "doc": null
-    },
-    {
-      "id": "tests.test_integration.test_values_are_json_safe_and_long_text_is_truncated",
       "kind": "test",
       "file": "tests/test_integration.py",
       "line": 101,
       "doc": null
     },
     {
+      "id": "tests.test_integration.test_limit_above_max_is_rejected",
+      "kind": "test",
+      "file": "tests/test_integration.py",
+      "line": 108,
+      "doc": null
+    },
+    {
+      "id": "tests.test_integration.test_values_are_json_safe_and_long_text_is_truncated",
+      "kind": "test",
+      "file": "tests/test_integration.py",
+      "line": 114,
+      "doc": null
+    },
+    {
       "id": "tests.test_integration.test_writes_are_rejected_with_reason",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 112,
+      "line": 125,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_timeout_is_enforced",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 118,
+      "line": 131,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_cost_guard_blocks_expensive_query",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 126,
+      "line": 139,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_explain_returns_plan",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 135,
+      "line": 148,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_finds_the_planted_incident",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 142,
+      "line": 155,
       "doc": "The kind of root-cause query Claude should end up writing."
     },
     {
       "id": "tests.test_integration.test_read_only_transaction_blocks_writes_that_skip_the_guard",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 161,
+      "line": 174,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_role_cannot_read_ungranted_schema_even_if_allowlisted",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 173,
+      "line": 186,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_wrong_password_fails_fast_and_mentions_port_clash",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 184,
+      "line": 197,
       "doc": null
     },
     {
       "id": "tests.test_integration.test_nothing_listening_says_start_the_database",
       "kind": "test",
       "file": "tests/test_integration.py",
-      "line": 192,
+      "line": 205,
       "doc": null
     },
     {
@@ -611,6 +632,11 @@
     {
       "source": "warehouse_mcp.db",
       "target": "warehouse_mcp.db._first_fatal",
+      "kind": "defines"
+    },
+    {
+      "source": "warehouse_mcp.db",
+      "target": "warehouse_mcp.db._ident",
       "kind": "defines"
     },
     {
@@ -809,6 +835,11 @@
       "kind": "calls"
     },
     {
+      "source": "warehouse_mcp.db.Warehouse._split_table_name",
+      "target": "warehouse_mcp.db._ident",
+      "kind": "calls"
+    },
+    {
       "source": "warehouse_mcp.db.Warehouse.list_tables",
       "target": "warehouse_mcp.db.Warehouse._fetch",
       "kind": "calls"
@@ -985,6 +1016,26 @@
     },
     {
       "source": "tests.test_integration.test_describe_table_rejects_conflicting_schemas",
+      "target": "warehouse_mcp.server.build_server",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_describe_table_folds_unquoted_names_like_postgres",
+      "target": "warehouse_mcp.server.build_server.describe_table",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_describe_table_folds_unquoted_names_like_postgres",
+      "target": "warehouse_mcp.server.build_server",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_describe_table_keeps_case_of_quoted_names",
+      "target": "warehouse_mcp.server.build_server.describe_table",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_integration.test_describe_table_keeps_case_of_quoted_names",
       "target": "warehouse_mcp.server.build_server",
       "kind": "tests"
     },
