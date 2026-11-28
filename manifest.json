@@ -1,0 +1,69 @@
+{
+  "manifest_version": "0.4",
+  "name": "safe-warehouse-mcp",
+  "display_name": "Safe Warehouse",
+  "version": "0.1.0",
+  "description": "Read-only, enterprise-safe access to a Postgres data warehouse.",
+  "long_description": "Lets Claude explore a Postgres warehouse through four read-only tools: list_tables, describe_table, explain_query and run_query. Three safety layers: a SQL guard, READ ONLY transactions, and a read-only database role.",
+  "author": {
+    "name": "Affan Ahmad Basra",
+    "url": "https://github.com/AffanBasra"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AffanBasra/safe-warehouse-mcp.git"
+  },
+  "homepage": "https://github.com/AffanBasra/safe-warehouse-mcp",
+  "support": "https://github.com/AffanBasra/safe-warehouse-mcp/issues",
+  "license": "Apache-2.0",
+  "keywords": ["postgres", "warehouse", "sql", "read-only", "analytics"],
+  "server": {
+    "type": "uv",
+    "entry_point": "src/warehouse_mcp/server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": ["run", "--directory", "${__dirname}", "safe-warehouse-mcp"],
+      "env": {
+        "WAREHOUSE_DSN": "${user_config.dsn}",
+        "WAREHOUSE_ALLOWED_SCHEMAS": "${user_config.allowed_schemas}",
+        "WAREHOUSE_MAX_QUERY_COST": "${user_config.max_query_cost}"
+      }
+    }
+  },
+  "tools": [
+    { "name": "list_tables", "description": "List the tables and views you can query, with row estimates and descriptions." },
+    { "name": "describe_table", "description": "Get one table's columns, keys and indexes." },
+    { "name": "explain_query", "description": "Show the planner's cost and plan for a SELECT without running it." },
+    { "name": "run_query", "description": "Run one read-only SELECT and return a page of rows." }
+  ],
+  "user_config": {
+    "dsn": {
+      "type": "string",
+      "title": "Database URL",
+      "description": "Postgres connection string for a READ-ONLY role, e.g. postgresql://claude_readonly:PASSWORD@localhost:5433/shop",
+      "sensitive": true,
+      "required": true
+    },
+    "allowed_schemas": {
+      "type": "string",
+      "title": "Allowed schemas",
+      "description": "Comma-separated schemas Claude may see.",
+      "default": "public",
+      "required": false
+    },
+    "max_query_cost": {
+      "type": "number",
+      "title": "Max query cost",
+      "description": "Reject queries whose planner cost estimate is above this. 0 turns the check off.",
+      "default": 500000,
+      "min": 0,
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": ["darwin", "linux", "win32"],
+    "runtimes": {
+      "python": ">=3.11"
+    }
+  }
+}

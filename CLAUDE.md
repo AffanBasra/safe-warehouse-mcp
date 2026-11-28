@@ -39,6 +39,7 @@ docker compose up -d db                      # demo warehouse on localhost:5433
 pip install -e ".[dev]"
 ruff check . && ruff format .
 WAREHOUSE_TEST_DSN=postgresql://claude_readonly:readonly_dev_only@localhost:5433/shop pytest
+npx @anthropic-ai/mcpb pack . dist/safe-warehouse-mcp.mcpb   # Claude Desktop extension; keep manifest.json version = pyproject version
 ```
 
 Without `WAREHOUSE_TEST_DSN`, only the unit tests in `tests/test_sql_guard.py` run.
