@@ -17,27 +17,34 @@
       "id": "warehouse_mcp.config",
       "kind": "module",
       "file": "src/warehouse_mcp/config.py",
-      "doc": "Settings, read from environment variables (or a .env file you export)."
+      "doc": "Settings, from environment variables, a settings file, or the demo default."
+    },
+    {
+      "id": "warehouse_mcp.config._read_config_file",
+      "kind": "function",
+      "file": "src/warehouse_mcp/config.py",
+      "line": 24,
+      "doc": "KEY=value lines; blank lines and # comments are skipped; quotes around a value are removed."
     },
     {
       "id": "warehouse_mcp.config._int",
       "kind": "function",
       "file": "src/warehouse_mcp/config.py",
-      "line": 9,
+      "line": 40,
       "doc": null
     },
     {
       "id": "warehouse_mcp.config.Settings",
       "kind": "class",
       "file": "src/warehouse_mcp/config.py",
-      "line": 20,
+      "line": 51,
       "doc": null
     },
     {
       "id": "warehouse_mcp.config.Settings.from_env",
       "kind": "method",
       "file": "src/warehouse_mcp/config.py",
-      "line": 31,
+      "line": 62,
       "doc": null
     },
     {
@@ -141,77 +148,77 @@
       "id": "warehouse_mcp.db.Warehouse.close",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 161,
+      "line": 162,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse._fetch",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 166,
+      "line": 167,
       "doc": "Run one statement in a locked-down read-only transaction."
     },
     {
       "id": "warehouse_mcp.db.Warehouse._split_table_name",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 208,
+      "line": 209,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse._default_schema",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 227,
+      "line": 228,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse.list_tables",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 232,
+      "line": 233,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse.describe_table",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 265,
+      "line": 266,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse.explain",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 326,
+      "line": 327,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse.explain.walk",
       "kind": "function",
       "file": "src/warehouse_mcp/db.py",
-      "line": 331,
+      "line": 332,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse.run_query",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 349,
+      "line": 350,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse._validate",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 408,
+      "line": 409,
       "doc": null
     },
     {
       "id": "warehouse_mcp.db.Warehouse._audit",
       "kind": "method",
       "file": "src/warehouse_mcp/db.py",
-      "line": 416,
+      "line": 417,
       "doc": null
     },
     {
@@ -330,6 +337,34 @@
       "file": "src/warehouse_mcp/sql_guard.py",
       "line": 212,
       "doc": "Validate that `sql` is exactly one read-only SELECT."
+    },
+    {
+      "id": "tests.test_config.test_reads_settings_from_the_file",
+      "kind": "test",
+      "file": "tests/test_config.py",
+      "line": 21,
+      "doc": null
+    },
+    {
+      "id": "tests.test_config.test_environment_wins_over_the_file",
+      "kind": "test",
+      "file": "tests/test_config.py",
+      "line": 37,
+      "doc": null
+    },
+    {
+      "id": "tests.test_config.test_falls_back_to_the_demo_warehouse",
+      "kind": "test",
+      "file": "tests/test_config.py",
+      "line": 46,
+      "doc": null
+    },
+    {
+      "id": "tests.test_config.test_a_bad_line_in_the_file_names_the_file_and_line",
+      "kind": "test",
+      "file": "tests/test_config.py",
+      "line": 52,
+      "doc": null
     },
     {
       "id": "tests.test_integration.test_lists_all_four_tools_as_read_only",
@@ -713,6 +748,11 @@
     },
     {
       "source": "warehouse_mcp.config",
+      "target": "warehouse_mcp.config._read_config_file",
+      "kind": "defines"
+    },
+    {
+      "source": "warehouse_mcp.config",
       "target": "warehouse_mcp.config._int",
       "kind": "defines"
     },
@@ -952,6 +992,11 @@
       "kind": "calls"
     },
     {
+      "source": "warehouse_mcp.config.Settings.from_env",
+      "target": "warehouse_mcp.config._read_config_file",
+      "kind": "calls"
+    },
+    {
       "source": "warehouse_mcp.db.QueryTooExpensive.__init__",
       "target": "warehouse_mcp.db.Warehouse.__init__",
       "kind": "calls"
@@ -1140,6 +1185,26 @@
       "source": "warehouse_mcp.sql_guard.validate_select",
       "target": "warehouse_mcp.sql_guard._is_denied",
       "kind": "calls"
+    },
+    {
+      "source": "tests.test_config.test_reads_settings_from_the_file",
+      "target": "warehouse_mcp.config.Settings.from_env",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_config.test_environment_wins_over_the_file",
+      "target": "warehouse_mcp.config.Settings.from_env",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_config.test_falls_back_to_the_demo_warehouse",
+      "target": "warehouse_mcp.config.Settings.from_env",
+      "kind": "tests"
+    },
+    {
+      "source": "tests.test_config.test_a_bad_line_in_the_file_names_the_file_and_line",
+      "target": "warehouse_mcp.config.Settings.from_env",
+      "kind": "tests"
     },
     {
       "source": "tests.test_integration.test_lists_all_four_tools_as_read_only",

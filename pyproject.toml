@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "safe-warehouse-mcp"
-version = "0.1.1"
+version = "0.1.2"
 description = "Read-only, enterprise-safe MCP server that lets Claude explore a Postgres warehouse."
 readme = "README.md"
 requires-python = ">=3.11"
